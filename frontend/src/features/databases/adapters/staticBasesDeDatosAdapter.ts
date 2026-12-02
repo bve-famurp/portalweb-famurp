@@ -19,7 +19,9 @@ const hydrateDatabase = (cleanDb: CleanMedicalDatabase): MedicalDatabase => {
   };
 };
 
-const HYDRATED_DATABASES: MedicalDatabase[] = STATIC_DATABASES.map(hydrateDatabase);
+const HYDRATED_DATABASES: MedicalDatabase[] = STATIC_DATABASES
+  .filter((db) => db.isActive === true)
+  .map(hydrateDatabase);
 
 export class StaticBasesDeDatosAdapter implements BasesDeDatosPort {
   getDatabases(): Promise<MedicalDatabase[]> {
@@ -28,7 +30,7 @@ export class StaticBasesDeDatosAdapter implements BasesDeDatosPort {
 
   getMatrizHexagonal(): Promise<MedicalDatabase[]> {
     const hexagonDatabases = HYDRATED_DATABASES.filter(
-      (db) => db.mostrarEnHexagonos === true || db.isFeatured === true
+      (db) => db.isActive === true && (db.mostrarEnHexagonos === true || db.isFeatured === true)
     ).slice(0, 15);
     return Promise.resolve([...hexagonDatabases]);
   }

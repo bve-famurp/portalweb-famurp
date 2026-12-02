@@ -8,12 +8,15 @@ describe('StaticBasesDeDatosAdapter', () => {
     expect(basesDeDatosAdapter).toBeInstanceOf(StaticBasesDeDatosAdapter);
   });
 
-  it('retrieves all 46 medical databases', async () => {
+  it('retrieves all 41 active medical databases', async () => {
+    const activeStaticDatabases = STATIC_DATABASES.filter((d) => d.isActive === true);
     const databases = await basesDeDatosAdapter.getDatabases();
-    expect(databases).toHaveLength(46);
+    expect(databases).toHaveLength(41);
+    expect(databases).toHaveLength(activeStaticDatabases.length);
     databases.forEach((db, idx) => {
-      expect(db.id).toBe(STATIC_DATABASES[idx].id);
-      expect(db.rawId).toBe(STATIC_DATABASES[idx].rawId);
+      expect(db.id).toBe(activeStaticDatabases[idx].id);
+      expect(db.rawId).toBe(activeStaticDatabases[idx].rawId);
+      expect(db.isActive).toBe(true);
       expect(Array.isArray(db.cursos)).toBe(true);
     });
   });
@@ -32,13 +35,48 @@ describe('StaticBasesDeDatosAdapter', () => {
     });
   });
 
-  it('retrieves maximum 15 databases for the hexagonal molecular matrix', async () => {
+  it('retrieves maximum 15 active databases for the hexagonal molecular matrix', async () => {
     const hex = await basesDeDatosAdapter.getMatrizHexagonal();
     expect(hex.length).toBeLessThanOrEqual(15);
     expect(hex.length).toBeGreaterThan(0);
     hex.forEach((item) => {
+      expect(item.isActive).toBe(true);
       expect(item.mostrarEnHexagonos === true || item.isFeatured === true).toBe(true);
     });
+  });
+
+  it('excludes inactive databases from getDatabases, getMatrizHexagonal, and getDatabaseById', async () => {
+    const inactiveIds = [
+      '5minute-consult',
+      'health-library-clerkship',
+      'biodigital',
+      'ebooksdeovid',
+      'revistasovid',
+    ];
+    const inactiveRawIds = [8, 9, 10, 16, 17];
+
+    const databases = await basesDeDatosAdapter.getDatabases();
+    const hex = await basesDeDatosAdapter.getMatrizHexagonal();
+
+    databases.forEach((db) => {
+      expect(db.isActive).toBe(true);
+      expect(inactiveIds).not.toContain(db.id);
+    });
+
+    hex.forEach((db) => {
+      expect(db.isActive).toBe(true);
+      expect(inactiveIds).not.toContain(db.id);
+    });
+
+    for (const id of inactiveIds) {
+      expect(await basesDeDatosAdapter.getDatabaseById(id)).toBeNull();
+      expect(await basesDeDatosAdapter.getDatabaseById(`db-${id}`)).toBeNull();
+    }
+
+    for (const rawId of inactiveRawIds) {
+      expect(await basesDeDatosAdapter.getDatabaseById(rawId)).toBeNull();
+      expect(await basesDeDatosAdapter.getDatabaseById(`db-${rawId}`)).toBeNull();
+    }
   });
 
   it('retrieves database by string id or rawId', async () => {
@@ -53,11 +91,6 @@ describe('StaticBasesDeDatosAdapter', () => {
     const byRawId = await basesDeDatosAdapter.getDatabaseById(1);
     expect(byRawId).not.toBeNull();
     expect(byRawId?.rawId).toBe(1);
-
-    const fiveMinuteConsult = await basesDeDatosAdapter.getDatabaseById('5minute-consult');
-    expect(fiveMinuteConsult).not.toBeNull();
-    expect(fiveMinuteConsult?.id).toBe('5minute-consult');
-    expect(fiveMinuteConsult?.rawId).toBe(8);
 
     const nonExistent = await basesDeDatosAdapter.getDatabaseById('non-existent-id');
     expect(nonExistent).toBeNull();

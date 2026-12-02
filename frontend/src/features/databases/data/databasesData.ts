@@ -15,6 +15,7 @@ export interface CleanMedicalDatabase {
   tutorialUrl?: string;
   tutorialVideoId?: string;
   mostrarEnHexagonos?: boolean;
+  isActive?: boolean;
 }
 
 export interface MedicalDatabase extends CleanMedicalDatabase {

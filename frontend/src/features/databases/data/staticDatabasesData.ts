@@ -11,7 +11,8 @@ export const STATIC_DATABASES: CleanMedicalDatabase[] = [
     "accessUrl": "https://test.urp.edu.pe/Intranet/",
     "isFeatured": true,
     "hasMobileApp": true,
-    "mostrarEnHexagonos": false
+    "mostrarEnHexagonos": false,
+    "isActive": true
   },
   {
     "id": "clinicalkey-student",
@@ -23,7 +24,8 @@ export const STATIC_DATABASES: CleanMedicalDatabase[] = [
     "accessUrl": "https://test.urp.edu.pe/Intranet/",
     "isFeatured": true,
     "hasMobileApp": true,
-    "mostrarEnHexagonos": false
+    "mostrarEnHexagonos": false,
+    "isActive": true
   },
   {
     "id": "accessmedicina",
@@ -35,7 +37,8 @@ export const STATIC_DATABASES: CleanMedicalDatabase[] = [
     "accessUrl": "https://test.urp.edu.pe/Intranet/",
     "isFeatured": true,
     "hasMobileApp": true,
-    "mostrarEnHexagonos": false
+    "mostrarEnHexagonos": false,
+    "isActive": true
   },
   {
     "id": "dynamedex",
@@ -47,7 +50,8 @@ export const STATIC_DATABASES: CleanMedicalDatabase[] = [
     "accessUrl": "https://test.urp.edu.pe/Intranet/",
     "isFeatured": true,
     "hasMobileApp": true,
-    "mostrarEnHexagonos": true
+    "mostrarEnHexagonos": true,
+    "isActive": true
   },
   {
     "id": "bmj-best-practice",
@@ -59,7 +63,8 @@ export const STATIC_DATABASES: CleanMedicalDatabase[] = [
     "accessUrl": "https://test.urp.edu.pe/Intranet/",
     "isFeatured": true,
     "hasMobileApp": true,
-    "mostrarEnHexagonos": true
+    "mostrarEnHexagonos": true,
+    "isActive": true
   },
   {
     "id": "the-bmj",
@@ -71,7 +76,8 @@ export const STATIC_DATABASES: CleanMedicalDatabase[] = [
     "accessUrl": "https://test.urp.edu.pe/Intranet/",
     "isFeatured": true,
     "hasMobileApp": false,
-    "mostrarEnHexagonos": true
+    "mostrarEnHexagonos": true,
+    "isActive": true
   },
   {
     "id": "nejm",
@@ -83,7 +89,8 @@ export const STATIC_DATABASES: CleanMedicalDatabase[] = [
     "accessUrl": "https://test.urp.edu.pe/Intranet/",
     "isFeatured": true,
     "hasMobileApp": true,
-    "mostrarEnHexagonos": true
+    "mostrarEnHexagonos": true,
+    "isActive": true
   },
   {
     "id": "5minute-consult",
@@ -95,7 +102,8 @@ export const STATIC_DATABASES: CleanMedicalDatabase[] = [
     "accessUrl": "https://test.urp.edu.pe/Intranet/",
     "isFeatured": false,
     "hasMobileApp": true,
-    "mostrarEnHexagonos": false
+    "mostrarEnHexagonos": false,
+    "isActive": false
   },
   {
     "id": "health-library-clerkship",
@@ -107,7 +115,8 @@ export const STATIC_DATABASES: CleanMedicalDatabase[] = [
     "accessUrl": "https://test.urp.edu.pe/Intranet/",
     "isFeatured": false,
     "hasMobileApp": true,
-    "mostrarEnHexagonos": false
+    "mostrarEnHexagonos": false,
+    "isActive": false
   },
   {
     "id": "biodigital",
@@ -119,7 +128,8 @@ export const STATIC_DATABASES: CleanMedicalDatabase[] = [
     "accessUrl": "https://test.urp.edu.pe/Intranet/",
     "isFeatured": false,
     "hasMobileApp": false,
-    "mostrarEnHexagonos": true
+    "mostrarEnHexagonos": true,
+    "isActive": false
   },
   {
     "id": "scopus",
@@ -131,7 +141,8 @@ export const STATIC_DATABASES: CleanMedicalDatabase[] = [
     "accessUrl": "https://test.urp.edu.pe/Intranet/",
     "isFeatured": true,
     "hasMobileApp": false,
-    "mostrarEnHexagonos": true
+    "mostrarEnHexagonos": true,
+    "isActive": true
   },
   {
     "id": "sciencedirect",
@@ -143,7 +154,8 @@ export const STATIC_DATABASES: CleanMedicalDatabase[] = [
     "accessUrl": "https://test.urp.edu.pe/Intranet/",
     "isFeatured": true,
     "hasMobileApp": false,
-    "mostrarEnHexagonos": true
+    "mostrarEnHexagonos": true,
+    "isActive": true
   },
   {
     "id": "nature",
@@ -155,7 +167,8 @@ export const STATIC_DATABASES: CleanMedicalDatabase[] = [
     "accessUrl": "https://test.urp.edu.pe/Intranet/",
     "isFeatured": false,
     "hasMobileApp": false,
-    "mostrarEnHexagonos": true
+    "mostrarEnHexagonos": true,
+    "isActive": true
   },
   {
     "id": "springerlink",
@@ -167,7 +180,8 @@ export const STATIC_DATABASES: CleanMedicalDatabase[] = [
     "accessUrl": "https://test.urp.edu.pe/Intranet/",
     "isFeatured": false,
     "hasMobileApp": false,
-    "mostrarEnHexagonos": false
+    "mostrarEnHexagonos": false,
+    "isActive": true
   },
   {
     "id": "springerjournals",
@@ -179,7 +193,8 @@ export const STATIC_DATABASES: CleanMedicalDatabase[] = [
     "accessUrl": "https://test.urp.edu.pe/Intranet/",
     "isFeatured": false,
     "hasMobileApp": false,
-    "mostrarEnHexagonos": false
+    "mostrarEnHexagonos": false,
+    "isActive": true
   },
   {
     "id": "ebooksdeovid",
@@ -191,7 +206,8 @@ export const STATIC_DATABASES: CleanMedicalDatabase[] = [
     "accessUrl": "https://test.urp.edu.pe/Intranet/",
     "isFeatured": false,
     "hasMobileApp": false,
-    "mostrarEnHexagonos": false
+    "mostrarEnHexagonos": false,
+    "isActive": false
   },
   {
     "id": "revistasovid",
@@ -203,7 +219,8 @@ export const STATIC_DATABASES: CleanMedicalDatabase[] = [
     "accessUrl": "https://test.urp.edu.pe/Intranet/",
     "isFeatured": false,
     "hasMobileApp": false,
-    "mostrarEnHexagonos": false
+    "mostrarEnHexagonos": false,
+    "isActive": false
   },
   {
     "id": "pubmed",
@@ -215,7 +232,8 @@ export const STATIC_DATABASES: CleanMedicalDatabase[] = [
     "accessUrl": "https://pubmed.ncbi.nlm.nih.gov/",
     "isFeatured": true,
     "hasMobileApp": true,
-    "mostrarEnHexagonos": true
+    "mostrarEnHexagonos": true,
+    "isActive": true
   },
   {
     "id": "pubmed-ai",
@@ -227,7 +245,8 @@ export const STATIC_DATABASES: CleanMedicalDatabase[] = [
     "accessUrl": "https://pubmed.ncbi.nlm.nih.gov/",
     "isFeatured": false,
     "hasMobileApp": false,
-    "mostrarEnHexagonos": false
+    "mostrarEnHexagonos": false,
+    "isActive": true
   },
   {
     "id": "pmc-pubmed-central",
@@ -239,7 +258,8 @@ export const STATIC_DATABASES: CleanMedicalDatabase[] = [
     "accessUrl": "https://www.ncbi.nlm.nih.gov/pmc/",
     "isFeatured": false,
     "hasMobileApp": false,
-    "mostrarEnHexagonos": true
+    "mostrarEnHexagonos": true,
+    "isActive": true
   },
   {
     "id": "europe-pmc",
@@ -251,7 +271,8 @@ export const STATIC_DATABASES: CleanMedicalDatabase[] = [
     "accessUrl": "https://europepmc.org/",
     "isFeatured": false,
     "hasMobileApp": false,
-    "mostrarEnHexagonos": false
+    "mostrarEnHexagonos": false,
+    "isActive": true
   },
   {
     "id": "scielo",
@@ -263,7 +284,8 @@ export const STATIC_DATABASES: CleanMedicalDatabase[] = [
     "accessUrl": "https://scielo.org/",
     "isFeatured": true,
     "hasMobileApp": false,
-    "mostrarEnHexagonos": true
+    "mostrarEnHexagonos": true,
+    "isActive": true
   },
   {
     "id": "lilacs",
@@ -275,7 +297,8 @@ export const STATIC_DATABASES: CleanMedicalDatabase[] = [
     "accessUrl": "https://lilacs.bvsalud.org/es/",
     "isFeatured": true,
     "hasMobileApp": false,
-    "mostrarEnHexagonos": false
+    "mostrarEnHexagonos": false,
+    "isActive": true
   },
   {
     "id": "bvs-salud",
@@ -287,7 +310,8 @@ export const STATIC_DATABASES: CleanMedicalDatabase[] = [
     "accessUrl": "https://bvsalud.org/es/",
     "isFeatured": false,
     "hasMobileApp": false,
-    "mostrarEnHexagonos": false
+    "mostrarEnHexagonos": false,
+    "isActive": true
   },
   {
     "id": "epistemonikos",
@@ -299,7 +323,8 @@ export const STATIC_DATABASES: CleanMedicalDatabase[] = [
     "accessUrl": "https://www.epistemonikos.org/es/",
     "isFeatured": false,
     "hasMobileApp": false,
-    "mostrarEnHexagonos": true
+    "mostrarEnHexagonos": true,
+    "isActive": true
   },
   {
     "id": "paho-iris",
@@ -311,7 +336,8 @@ export const STATIC_DATABASES: CleanMedicalDatabase[] = [
     "accessUrl": "https://iris.paho.org/",
     "isFeatured": false,
     "hasMobileApp": false,
-    "mostrarEnHexagonos": true
+    "mostrarEnHexagonos": true,
+    "isActive": true
   },
   {
     "id": "repositorio-ops",
@@ -323,7 +349,8 @@ export const STATIC_DATABASES: CleanMedicalDatabase[] = [
     "accessUrl": "https://iris.paho.org/",
     "isFeatured": false,
     "hasMobileApp": false,
-    "mostrarEnHexagonos": false
+    "mostrarEnHexagonos": false,
+    "isActive": true
   },
   {
     "id": "boletines-epidemiologicos",
@@ -335,7 +362,8 @@ export const STATIC_DATABASES: CleanMedicalDatabase[] = [
     "accessUrl": "https://www.dge.gob.pe/portalnuevo/",
     "isFeatured": false,
     "hasMobileApp": false,
-    "mostrarEnHexagonos": false
+    "mostrarEnHexagonos": false,
+    "isActive": true
   },
   {
     "id": "revista-medica-imss",
@@ -347,7 +375,8 @@ export const STATIC_DATABASES: CleanMedicalDatabase[] = [
     "accessUrl": "https://revistamedica.imss.gob.mx/",
     "isFeatured": false,
     "hasMobileApp": false,
-    "mostrarEnHexagonos": false
+    "mostrarEnHexagonos": false,
+    "isActive": true
   },
   {
     "id": "revistas-academicas-urp",
@@ -359,7 +388,8 @@ export const STATIC_DATABASES: CleanMedicalDatabase[] = [
     "accessUrl": "https://revistas.urp.edu.pe/index.php/RFMH",
     "isFeatured": true,
     "hasMobileApp": false,
-    "mostrarEnHexagonos": false
+    "mostrarEnHexagonos": false,
+    "isActive": true
   },
   {
     "id": "doaj",
@@ -371,7 +401,8 @@ export const STATIC_DATABASES: CleanMedicalDatabase[] = [
     "accessUrl": "https://doaj.org/",
     "isFeatured": false,
     "hasMobileApp": false,
-    "mostrarEnHexagonos": true
+    "mostrarEnHexagonos": true,
+    "isActive": true
   },
   {
     "id": "doab",
@@ -383,7 +414,8 @@ export const STATIC_DATABASES: CleanMedicalDatabase[] = [
     "accessUrl": "https://www.doabooks.org/",
     "isFeatured": false,
     "hasMobileApp": false,
-    "mostrarEnHexagonos": false
+    "mostrarEnHexagonos": false,
+    "isActive": true
   },
   {
     "id": "redalyc",
@@ -395,7 +427,8 @@ export const STATIC_DATABASES: CleanMedicalDatabase[] = [
     "accessUrl": "https://www.redalyc.org/",
     "isFeatured": false,
     "hasMobileApp": false,
-    "mostrarEnHexagonos": false
+    "mostrarEnHexagonos": false,
+    "isActive": true
   },
   {
     "id": "plos-open-access",
@@ -407,7 +440,8 @@ export const STATIC_DATABASES: CleanMedicalDatabase[] = [
     "accessUrl": "https://plos.org/",
     "isFeatured": false,
     "hasMobileApp": false,
-    "mostrarEnHexagonos": true
+    "mostrarEnHexagonos": true,
+    "isActive": true
   },
   {
     "id": "mdpi",
@@ -419,7 +453,8 @@ export const STATIC_DATABASES: CleanMedicalDatabase[] = [
     "accessUrl": "https://www.mdpi.com/",
     "isFeatured": false,
     "hasMobileApp": false,
-    "mostrarEnHexagonos": false
+    "mostrarEnHexagonos": false,
+    "isActive": true
   },
   {
     "id": "wiley-open-access",
@@ -431,7 +466,8 @@ export const STATIC_DATABASES: CleanMedicalDatabase[] = [
     "accessUrl": "https://authorservices.wiley.com/open-research/open-access/browse-journals.html",
     "isFeatured": false,
     "hasMobileApp": false,
-    "mostrarEnHexagonos": false
+    "mostrarEnHexagonos": false,
+    "isActive": true
   },
   {
     "id": "springer-open",
@@ -443,7 +479,8 @@ export const STATIC_DATABASES: CleanMedicalDatabase[] = [
     "accessUrl": "https://www.springeropen.com/",
     "isFeatured": false,
     "hasMobileApp": false,
-    "mostrarEnHexagonos": false
+    "mostrarEnHexagonos": false,
+    "isActive": true
   },
   {
     "id": "free-books-4-doctors",
@@ -455,7 +492,8 @@ export const STATIC_DATABASES: CleanMedicalDatabase[] = [
     "accessUrl": "http://www.freebooks4doctors.com/",
     "isFeatured": false,
     "hasMobileApp": false,
-    "mostrarEnHexagonos": false
+    "mostrarEnHexagonos": false,
+    "isActive": true
   },
   {
     "id": "free-medical-journals",
@@ -467,7 +505,8 @@ export const STATIC_DATABASES: CleanMedicalDatabase[] = [
     "accessUrl": "http://www.freemedicaljournals.com/",
     "isFeatured": false,
     "hasMobileApp": false,
-    "mostrarEnHexagonos": false
+    "mostrarEnHexagonos": false,
+    "isActive": true
   },
   {
     "id": "pepsic",
@@ -479,7 +518,8 @@ export const STATIC_DATABASES: CleanMedicalDatabase[] = [
     "accessUrl": "http://pepsic.bvsalud.org/",
     "isFeatured": false,
     "hasMobileApp": false,
-    "mostrarEnHexagonos": false
+    "mostrarEnHexagonos": false,
+    "isActive": true
   },
   {
     "id": "nure-investigacion",
@@ -491,7 +531,8 @@ export const STATIC_DATABASES: CleanMedicalDatabase[] = [
     "accessUrl": "https://www.nureinvestigacion.es/",
     "isFeatured": false,
     "hasMobileApp": false,
-    "mostrarEnHexagonos": false
+    "mostrarEnHexagonos": false,
+    "isActive": true
   },
   {
     "id": "asn-neuro",
@@ -503,7 +544,8 @@ export const STATIC_DATABASES: CleanMedicalDatabase[] = [
     "accessUrl": "https://journals.sagepub.com/home/asn",
     "isFeatured": false,
     "hasMobileApp": false,
-    "mostrarEnHexagonos": false
+    "mostrarEnHexagonos": false,
+    "isActive": true
   },
   {
     "id": "unesco",
@@ -515,7 +557,8 @@ export const STATIC_DATABASES: CleanMedicalDatabase[] = [
     "accessUrl": "https://en.unesco.org/science-sustainable-future/open-science",
     "isFeatured": false,
     "hasMobileApp": false,
-    "mostrarEnHexagonos": false
+    "mostrarEnHexagonos": false,
+    "isActive": true
   },
   {
     "id": "idrc-crdi",
@@ -527,7 +570,8 @@ export const STATIC_DATABASES: CleanMedicalDatabase[] = [
     "accessUrl": "https://idl-bnc-idrc.dspacedirect.org/",
     "isFeatured": false,
     "hasMobileApp": false,
-    "mostrarEnHexagonos": false
+    "mostrarEnHexagonos": false,
+    "isActive": true
   },
   {
     "id": "sanford-guide",
@@ -539,7 +583,8 @@ export const STATIC_DATABASES: CleanMedicalDatabase[] = [
     "accessUrl": "https://test.urp.edu.pe/Intranet/",
     "isFeatured": true,
     "hasMobileApp": true,
-    "mostrarEnHexagonos": false
+    "mostrarEnHexagonos": false,
+    "isActive": true
   },
   {
     "id": "ucentral",
@@ -551,6 +596,7 @@ export const STATIC_DATABASES: CleanMedicalDatabase[] = [
     "accessUrl": "https://test.urp.edu.pe/Intranet/",
     "isFeatured": true,
     "hasMobileApp": true,
-    "mostrarEnHexagonos": false
+    "mostrarEnHexagonos": false,
+    "isActive": true
   }
 ];
