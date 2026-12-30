@@ -110,9 +110,6 @@ export const HomeUpcomingActivities: React.FC<HomeUpcomingActivitiesProps> = ({
               </div>
               <span className="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full bg-[#00A859] border-2 border-white" />
             </div>
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#008744]/10 border border-[#008744]/25 text-[#008744] font-sans text-[10px] font-bold uppercase tracking-wider mb-2.5">
-              Agenda actualizada
-            </span>
             <p className="font-display text-sm sm:text-[15px] font-extrabold text-slate-900 leading-snug">
               No hay conferencias próximas por ahora
             </p>

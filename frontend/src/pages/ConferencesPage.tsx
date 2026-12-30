@@ -144,27 +144,20 @@ export const ConferencesPage: React.FC = () => {
                 </p>
               </div>
             ) : (
-              <div ref={conferenceListRef} className="flex flex-col gap-8">
+              <div ref={conferenceListRef} className="flex flex-col gap-10">
                 <section aria-labelledby="heading-conferencias-vigentes" className="flex flex-col gap-4">
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <span className="inline-flex items-center justify-center w-7 h-7 rounded-md bg-[#008744]/10 border border-[#008744]/25 text-[#008744]">
-                        <Clock className="w-4 h-4" />
-                      </span>
-                      <h3
-                        id="heading-conferencias-vigentes"
-                        className="font-display text-base sm:text-lg font-extrabold text-slate-900"
-                      >
-                        Conferencias Vigentes
-                      </h3>
-                    </div>
-                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-md border border-[#008744]/30 bg-[#008744]/10 text-[#008744] font-sans text-xs font-bold">
-                      {vigentes.length}
-                    </span>
+                  <div className="flex items-center gap-2">
+                    <Clock className="w-5 h-5 text-[#008744] shrink-0" />
+                    <h3
+                      id="heading-conferencias-vigentes"
+                      className="font-display text-base sm:text-lg font-extrabold text-slate-900"
+                    >
+                      Conferencias Vigentes
+                    </h3>
                   </div>
 
                   {vigentes.length === 0 ? (
-                    <div className="rounded-xl border border-[#0F172A]/20 bg-white px-5 py-4 flex items-center gap-3.5">
+                    <div className="bg-white py-2 flex items-center gap-3.5">
                       <div className="w-10 h-10 rounded-lg bg-[#0F172A] text-[#8CF9A9] flex items-center justify-center shrink-0">
                         <CalendarDays className="w-5 h-5" />
                       </div>
@@ -202,22 +195,15 @@ export const ConferencesPage: React.FC = () => {
                 </section>
 
                 {pasadas.length > 0 && (
-                  <section aria-labelledby="heading-conferencias-pasadas" className="flex flex-col gap-4 pt-2 border-t border-slate-200">
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-2">
-                        <span className="inline-flex items-center justify-center w-7 h-7 rounded-md bg-[#020617] text-white">
-                          <History className="w-4 h-4" />
-                        </span>
-                        <h3
-                          id="heading-conferencias-pasadas"
-                          className="font-display text-base sm:text-lg font-extrabold text-slate-900"
-                        >
-                          Conferencias Pasadas
-                        </h3>
-                      </div>
-                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-md border border-[#0F172A]/20 bg-white text-[#0F172A] font-sans text-xs font-bold">
-                        {pasadas.length}
-                      </span>
+                  <section aria-labelledby="heading-conferencias-pasadas" className="flex flex-col gap-4">
+                    <div className="flex items-center gap-2">
+                      <History className="w-5 h-5 text-[#0F172A] shrink-0" />
+                      <h3
+                        id="heading-conferencias-pasadas"
+                        className="font-display text-base sm:text-lg font-extrabold text-slate-900"
+                      >
+                        Conferencias Pasadas
+                      </h3>
                     </div>
 
                     <div className="flex flex-col gap-5">
