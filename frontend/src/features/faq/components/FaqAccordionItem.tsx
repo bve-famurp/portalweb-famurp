@@ -1,6 +1,7 @@
 import React from 'react';
 import { ChevronDown } from 'lucide-react';
 import type { FaqItem } from '../types/faqTypes';
+import { SmoothCollapse } from '../../../components/common/SmoothCollapse';
 
 interface FaqAccordionItemProps {
   item: FaqItem;
@@ -37,11 +38,11 @@ export const FaqAccordionItem: React.FC<FaqAccordionItemProps> = ({
         </span>
       </button>
 
-      {isOpen && (
-        <div className="pt-3 pl-7 pr-2 text-xs sm:text-sm text-slate-600 leading-relaxed font-sans border-t border-slate-100 mt-3 animate-in fade-in duration-200">
+      <SmoothCollapse isOpen={isOpen}>
+        <div className="pt-3 pl-7 pr-2 text-xs sm:text-sm text-slate-600 leading-relaxed font-sans border-t border-slate-100 mt-3">
           <div dangerouslySetInnerHTML={{ __html: item.answerHtml }} />
         </div>
-      )}
+      </SmoothCollapse>
     </div>
   );
 };
