@@ -155,16 +155,14 @@ export const ConferencesPage: React.FC = () => {
                   </div>
 
                   {vigentes.length === 0 ? (
-                    <div className="bg-white py-2 flex items-center gap-3">
-                      <CalendarDays className="w-6 h-6 text-[#008744] shrink-0" />
-                      <div className="min-w-0">
-                        <p className="font-display text-sm font-extrabold text-slate-900">
-                          No hay conferencias vigentes en este mes
-                        </p>
-                        <p className="font-sans text-xs text-slate-600 mt-0.5">
-                          Puedes revisar debajo el historial de conferencias realizadas en este periodo.
-                        </p>
-                      </div>
+                    <div className="bg-white py-6 px-4 text-center flex flex-col items-center justify-center">
+                      <CalendarDays className="w-8 h-8 text-[#008744] mb-2.5" />
+                      <p className="font-display text-sm sm:text-base font-extrabold text-slate-900">
+                        No hay conferencias vigentes en este mes
+                      </p>
+                      <p className="font-sans text-xs sm:text-sm text-slate-600 mt-1 max-w-md leading-relaxed">
+                        Puedes revisar debajo el historial de conferencias realizadas en este periodo.
+                      </p>
                     </div>
                   ) : (
                     <div className="flex flex-col gap-5">
