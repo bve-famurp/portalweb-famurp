@@ -132,10 +132,8 @@ export const ConferencesPage: React.FC = () => {
                 <p className="text-xs font-bold text-slate-600">Cargando actividades del mes...</p>
               </div>
             ) : conferences.length === 0 ? (
-              <div className="bg-white rounded-tl-[24px] rounded-br-[24px] rounded-tr-lg rounded-bl-lg border-2 border-[#0F172A] shadow-urp-brutal p-10 text-center">
-                <div className="w-14 h-14 rounded-xl bg-[#0F172A] text-[#8CF9A9] border-2 border-[#0F172A] flex items-center justify-center mx-auto mb-3.5 shadow-[3px_3px_0px_#008744]">
-                  <CalendarDays className="w-7 h-7" />
-                </div>
+              <div className="bg-white p-10 text-center">
+                <CalendarDays className="w-9 h-9 text-[#008744] mx-auto mb-3" />
                 <h3 className="font-display font-extrabold text-lg text-slate-900 mb-1.5">
                   No hay conferencias vigentes en este mes
                 </h3>
@@ -157,10 +155,8 @@ export const ConferencesPage: React.FC = () => {
                   </div>
 
                   {vigentes.length === 0 ? (
-                    <div className="bg-white py-2 flex items-center gap-3.5">
-                      <div className="w-10 h-10 rounded-lg bg-[#0F172A] text-[#8CF9A9] flex items-center justify-center shrink-0">
-                        <CalendarDays className="w-5 h-5" />
-                      </div>
+                    <div className="bg-white py-2 flex items-center gap-3">
+                      <CalendarDays className="w-6 h-6 text-[#008744] shrink-0" />
                       <div className="min-w-0">
                         <p className="font-display text-sm font-extrabold text-slate-900">
                           No hay conferencias vigentes en este mes

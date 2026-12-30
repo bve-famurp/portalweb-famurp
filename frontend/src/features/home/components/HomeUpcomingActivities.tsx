@@ -104,12 +104,7 @@ export const HomeUpcomingActivities: React.FC<HomeUpcomingActivitiesProps> = ({
           </div>
         ) : displayedActivities.length === 0 ? (
           <div className="my-2 bg-white px-5 py-7 text-center flex flex-col items-center justify-center">
-            <div className="relative mb-3.5">
-              <div className="w-14 h-14 rounded-xl bg-[#0F172A] text-[#8CF9A9] border-2 border-[#0F172A] shadow-[3px_3px_0px_#008744] flex items-center justify-center">
-                <CalendarDays className="w-6 h-6" />
-              </div>
-              <span className="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full bg-[#00A859] border-2 border-white" />
-            </div>
+            <CalendarDays className="w-8 h-8 text-[#008744] mb-3" />
             <p className="font-display text-sm sm:text-[15px] font-extrabold text-slate-900 leading-snug">
               No hay conferencias próximas por ahora
             </p>
