@@ -45,6 +45,9 @@ export const FaqPage: React.FC = () => {
 
   const handleCategoryChange = (catId: FaqCategoryId) => {
     setCurrentCategory(catId);
+    if (typeof window !== 'undefined' && typeof window.scrollTo === 'function' && window.scrollY > 80) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
   return (
