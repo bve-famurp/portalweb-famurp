@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ChevronDown, Layers, Smartphone, BookOpen, RotateCcw, Check } from 'lucide-react';
 import { HeartbeatLoader } from '../../../../components/common/HeartbeatLoader';
+import { SmoothCollapse } from '../../../../components/common/SmoothCollapse';
 import { cursosPort } from '../../adapters';
 import { CourseApiDto } from '../../types/resourceApiTypes';
 
@@ -139,7 +140,7 @@ export const DirectoryFilters: React.FC<DirectoryFiltersProps> = ({
         </button>
       </div>
 
-      {isPanelOpen && (
+      <SmoothCollapse isOpen={isPanelOpen}>
         <div className="p-4 flex flex-col gap-5">
           <div className="border-b border-slate-200 pb-4">
             <button
@@ -162,7 +163,7 @@ export const DirectoryFilters: React.FC<DirectoryFiltersProps> = ({
               </div>
             </button>
 
-            {isLicenseOpen && (
+            <SmoothCollapse isOpen={isLicenseOpen}>
               <div className="mt-2.5 flex flex-col gap-2 pl-1">
                 <label className="flex items-center gap-2.5 cursor-pointer text-xs text-slate-700 hover:text-[#008744] transition-colors">
                   <input
@@ -198,7 +199,7 @@ export const DirectoryFilters: React.FC<DirectoryFiltersProps> = ({
                   <span className="font-medium">Acceso Abierto</span>
                 </label>
               </div>
-            )}
+            </SmoothCollapse>
           </div>
 
           <div className="border-b border-slate-200 pb-4">
@@ -222,7 +223,7 @@ export const DirectoryFilters: React.FC<DirectoryFiltersProps> = ({
               </div>
             </button>
 
-            {isMobileOpen && (
+            <SmoothCollapse isOpen={isMobileOpen}>
               <div className="mt-2.5 pl-1">
                 <FilterCheckbox
                   checked={hasMobileAppFilter}
@@ -230,7 +231,7 @@ export const DirectoryFilters: React.FC<DirectoryFiltersProps> = ({
                   label="Cuenta con app móvil"
                 />
               </div>
-            )}
+            </SmoothCollapse>
           </div>
 
           <div>
@@ -254,7 +255,7 @@ export const DirectoryFilters: React.FC<DirectoryFiltersProps> = ({
               </div>
             </button>
 
-            {isAsignaturasOpen && (
+            <SmoothCollapse isOpen={isAsignaturasOpen}>
               <div className="mt-2.5">
                 {isLoadingCursos ? (
                   <div className="py-4 flex items-center justify-center gap-2 text-xs text-slate-500">
@@ -276,10 +277,10 @@ export const DirectoryFilters: React.FC<DirectoryFiltersProps> = ({
                   </div>
                 )}
               </div>
-            )}
+            </SmoothCollapse>
           </div>
         </div>
-      )}
+      </SmoothCollapse>
     </div>
   );
 };

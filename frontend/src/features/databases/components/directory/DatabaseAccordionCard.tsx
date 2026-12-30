@@ -8,6 +8,7 @@ import {
   ChevronDown,
 } from 'lucide-react';
 import { MedicalDatabase } from '../../data/databasesData';
+import { SmoothCollapse } from '../../../../components/common/SmoothCollapse';
 
 interface DatabaseAccordionCardProps {
   database: MedicalDatabase;
@@ -77,7 +78,7 @@ export const DatabaseAccordionCard: React.FC<DatabaseAccordionCardProps> = ({
         </div>
       </div>
 
-      {isExpanded && (
+      <SmoothCollapse isOpen={isExpanded}>
         <div className="px-4 pb-5 sm:px-6 sm:pb-6 pt-3 border-t-2 border-slate-100 flex flex-col gap-4">
           <div className="flex justify-center items-center h-28 sm:h-32 p-4 bg-slate-50/90 border-2 border-slate-200 rounded-lg shadow-inner overflow-hidden select-none">
             {logoSrc && !imageError ? (
@@ -203,7 +204,7 @@ export const DatabaseAccordionCard: React.FC<DatabaseAccordionCardProps> = ({
             </div>
           )}
         </div>
-      )}
+      </SmoothCollapse>
     </div>
   );
 };
