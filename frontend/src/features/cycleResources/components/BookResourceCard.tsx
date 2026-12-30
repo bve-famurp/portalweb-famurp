@@ -21,17 +21,17 @@ export const BookResourceCard: React.FC<BookResourceCardProps> = ({
   const hasActions = hasElectronico || hasBiblioteca;
 
   return (
-    <article className="rounded-xl bg-white p-4 sm:p-5 border border-[#0F172A]/15 transition-all duration-150 hover:border-[#0F172A] hover:-translate-x-px hover:-translate-y-px hover:shadow-urp-brutal">
+    <article className="group rounded-xl bg-white p-4 sm:p-5 border border-[#0F172A]/15 transition-all duration-150 hover:border-[#0F172A] hover:-translate-x-px hover:-translate-y-px hover:shadow-urp-brutal">
       <div className="flex items-start justify-between gap-4">
         <div className="flex-1 min-w-0 text-left">
           <div className="flex flex-wrap items-center gap-2 mb-2">
             {hasElectronico && (
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#008744]/10 border border-[#008744]/30 text-[#008744] font-sans text-[11px] font-bold uppercase tracking-wider">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#008744]/10 border border-transparent group-hover:border-[#008744]/30 text-[#008744] font-sans text-[11px] font-bold uppercase tracking-wider transition-colors">
                 Acceso Electrónico
               </span>
             )}
             {(hasBiblioteca || hasSignatura) && (
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-white border border-[#0F172A]/25 text-[#0F172A] font-sans text-[11px] font-bold uppercase tracking-wider">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-white border border-transparent group-hover:border-[#0F172A]/25 text-[#0F172A] font-sans text-[11px] font-bold uppercase tracking-wider transition-colors">
                 Ejemplar Físico
               </span>
             )}
@@ -84,7 +84,7 @@ export const BookResourceCard: React.FC<BookResourceCardProps> = ({
                 rel="noopener noreferrer"
                 title="Abrir en electrónico"
                 aria-label="Abrir en electrónico"
-                className="tactile-btn-green inline-flex items-center justify-center w-10 h-10 rounded-lg bg-[#00A859] hover:bg-[#008744] text-white border-2 border-[#0F172A]"
+                className="tactile-btn-green inline-flex items-center justify-center w-10 h-10 rounded-lg bg-[#00A859] hover:bg-[#008744] text-white border-2 border-transparent group-hover:border-[#0F172A]"
               >
                 <ExternalLink className="w-4 h-4 shrink-0" />
               </a>
@@ -96,7 +96,7 @@ export const BookResourceCard: React.FC<BookResourceCardProps> = ({
                 rel="noopener noreferrer"
                 title="Ver en biblioteca (OPAC)"
                 aria-label="Ver en biblioteca (OPAC)"
-                className="tactile-btn inline-flex items-center justify-center w-10 h-10 rounded-lg bg-white border-2 border-[#0F172A] text-[#0F172A] hover:bg-[#0F172A] hover:text-white"
+                className="tactile-btn inline-flex items-center justify-center w-10 h-10 rounded-lg bg-white border-2 border-transparent group-hover:border-[#0F172A] text-[#0F172A] hover:bg-[#0F172A] hover:text-white"
               >
                 <BookOpen className="w-4 h-4 shrink-0" />
               </a>
