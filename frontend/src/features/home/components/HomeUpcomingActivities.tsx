@@ -103,7 +103,7 @@ export const HomeUpcomingActivities: React.FC<HomeUpcomingActivitiesProps> = ({
 
           </div>
         ) : displayedActivities.length === 0 ? (
-          <div className="my-2 rounded-tl-[20px] rounded-br-[20px] rounded-tr-lg rounded-bl-lg border border-slate-900/15 bg-white px-5 py-7 text-center flex flex-col items-center justify-center">
+          <div className="my-2 bg-white px-5 py-7 text-center flex flex-col items-center justify-center">
             <div className="relative mb-3.5">
               <div className="w-14 h-14 rounded-xl bg-[#0F172A] text-[#8CF9A9] border-2 border-[#0F172A] shadow-[3px_3px_0px_#008744] flex items-center justify-center">
                 <CalendarDays className="w-6 h-6" />
