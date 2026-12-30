@@ -1,6 +1,7 @@
 import React from 'react';
 import { Clock, MapPin, Video, Share2, Check } from 'lucide-react';
 import { ConferenceSummary } from '../../types';
+import { isConferenceActive } from '../../utils/conferenceFilters';
 
 interface ConferenceCardProps {
   conf: ConferenceSummary;
@@ -21,7 +22,7 @@ export const ConferenceCard: React.FC<ConferenceCardProps> = ({
     : startDate.toLocaleDateString('es-PE', { month: 'short' }).toUpperCase();
   const timeStr = `${startDate.toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit' })} - ${endDate.toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit' })}`;
 
-  const isFinalizada = conf.estadoEvento === 'Finalizada';
+  const isFinalizada = !isConferenceActive(conf);
   const isVirtualLink = conf.modalidad === 'Virtual' && conf.ubicacion_o_Enlace && conf.ubicacion_o_Enlace.startsWith('http');
   const displayLocation = conf.modalidad === 'Virtual'
     ? 'Sala Virtual URP'

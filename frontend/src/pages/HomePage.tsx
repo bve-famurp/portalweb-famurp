@@ -1,6 +1,10 @@
 import React, { useCallback } from 'react';
 import type { AppView } from '../core/types/navigation';
-import { conferenciasPort } from '../features/conferences';
+import {
+  conferenciasPort,
+  isConferenceActive,
+  sortConferencesByDateAsc,
+} from '../features/conferences';
 import { basesDeDatosPort } from '../features/databases';
 import {
   HomeHero,
@@ -13,7 +17,12 @@ interface HomePageProps {
 }
 
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
-  const loadActivities = useCallback(() => conferenciasPort.getConferences(), []);
+  const loadActivities = useCallback(async () => {
+    const now = new Date();
+    const data = await conferenciasPort.getConferences(now.toISOString());
+    const active = (data || []).filter((conf) => isConferenceActive(conf, now.getTime()));
+    return sortConferencesByDateAsc(active);
+  }, []);
 
   const loadMatrixResources = useCallback(async (): Promise<HomeMatrixResource[]> => {
     const data = await basesDeDatosPort.getMatrizHexagonal();

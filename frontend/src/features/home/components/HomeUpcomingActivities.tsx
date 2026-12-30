@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Clock, ArrowRight } from 'lucide-react';
+import { Clock, ArrowRight, CalendarDays } from 'lucide-react';
 import type { AppView } from '../../../core/types/navigation';
 import type { HomeActivityItem } from '../types/homeExternal.types';
 import { useGsapEntrance } from '../../../utils/useGsapEntrance';
@@ -103,12 +103,21 @@ export const HomeUpcomingActivities: React.FC<HomeUpcomingActivitiesProps> = ({
 
           </div>
         ) : displayedActivities.length === 0 ? (
-          <div className="py-10 text-center flex flex-col items-center justify-center space-y-2">
-            <div className="w-12 h-12 rounded-lg bg-slate-100 text-slate-400 flex items-center justify-center mb-1">
-              <Clock className="w-6 h-6" />
+          <div className="my-2 rounded-tl-[20px] rounded-br-[20px] rounded-tr-lg rounded-bl-lg border border-slate-900/15 bg-white px-5 py-7 text-center flex flex-col items-center justify-center">
+            <div className="relative mb-3.5">
+              <div className="w-14 h-14 rounded-xl bg-[#0F172A] text-[#8CF9A9] border-2 border-[#0F172A] shadow-[3px_3px_0px_#008744] flex items-center justify-center">
+                <CalendarDays className="w-6 h-6" />
+              </div>
+              <span className="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full bg-[#00A859] border-2 border-white" />
             </div>
-            <p className="text-xs sm:text-sm font-bold text-slate-600">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#008744]/10 border border-[#008744]/25 text-[#008744] font-sans text-[10px] font-bold uppercase tracking-wider mb-2.5">
+              Agenda actualizada
+            </span>
+            <p className="font-display text-sm sm:text-[15px] font-extrabold text-slate-900 leading-snug">
               No hay conferencias próximas por ahora
+            </p>
+            <p className="font-sans text-xs text-slate-600 mt-1.5 max-w-[260px] leading-relaxed">
+              Las nuevas sesiones del semestre se publicarán en este espacio. Puedes consultar el historial en el calendario.
             </p>
           </div>
         ) : (

@@ -66,7 +66,7 @@ export const ConferenceMonthlyCalendar: React.FC<ConferenceMonthlyCalendarProps>
             onClick={onPrevMonth}
             disabled={!canGoPrev}
             className="w-7 h-7 rounded-lg border border-slate-200 flex items-center justify-center hover:bg-slate-100 text-slate-800 cursor-pointer transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
-            title={canGoPrev ? 'Mes anterior' : 'Límite: máximo 1 mes atrás'}
+            title={canGoPrev ? 'Mes anterior' : 'Límite: año académico actual'}
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
