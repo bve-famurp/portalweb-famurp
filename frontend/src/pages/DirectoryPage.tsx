@@ -87,12 +87,43 @@ export const DirectoryPage: React.FC<DirectoryPageProps> = ({ initialSearchQuery
     });
   }, []);
 
+  const scrollToTopIfScrolled = useCallback(() => {
+    if (typeof window !== 'undefined' && typeof window.scrollTo === 'function' && window.scrollY > 80) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, []);
+
+  const handleLicenseFilterChange = useCallback(
+    (value: 'all' | 'subscription' | 'open') => {
+      setLicenseFilter(value);
+      scrollToTopIfScrolled();
+    },
+    [scrollToTopIfScrolled]
+  );
+
+  const handleHasMobileAppFilterChange = useCallback(
+    (value: boolean) => {
+      setHasMobileAppFilter(value);
+      scrollToTopIfScrolled();
+    },
+    [scrollToTopIfScrolled]
+  );
+
+  const handleSelectedCursoIdsChange = useCallback(
+    (cursoIds: number[]) => {
+      setSelectedCursoIds(cursoIds);
+      scrollToTopIfScrolled();
+    },
+    [scrollToTopIfScrolled]
+  );
+
   const handleResetFilters = useCallback(() => {
     setLicenseFilter('all');
     setHasMobileAppFilter(false);
     setSelectedCursoIds([]);
     setSearchQuery('');
-  }, []);
+    scrollToTopIfScrolled();
+  }, [scrollToTopIfScrolled]);
 
   const hasActiveFilters =
     licenseFilter !== 'all' ||
@@ -163,11 +194,11 @@ export const DirectoryPage: React.FC<DirectoryPageProps> = ({ initialSearchQuery
 
             <DirectoryFilters
               licenseFilter={licenseFilter}
-              onLicenseFilterChange={setLicenseFilter}
+              onLicenseFilterChange={handleLicenseFilterChange}
               hasMobileAppFilter={hasMobileAppFilter}
-              onHasMobileAppFilterChange={setHasMobileAppFilter}
+              onHasMobileAppFilterChange={handleHasMobileAppFilterChange}
               selectedCursoIds={selectedCursoIds}
-              onSelectedCursoIdsChange={setSelectedCursoIds}
+              onSelectedCursoIdsChange={handleSelectedCursoIdsChange}
               onResetFilters={handleResetFilters}
             />
           </aside>

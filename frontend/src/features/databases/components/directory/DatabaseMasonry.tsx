@@ -98,7 +98,11 @@ export const DatabaseMasonry: React.FC<DatabaseMasonryProps> = ({
 }) => {
   const columns = useMediaColumns();
   const containerRef = useRef<HTMLDivElement>(null);
-  const hasAnimatedRef = useRef(false);
+
+  const itemsSignature = useMemo(
+    () => items.map((item) => item.id).join('|'),
+    [items]
+  );
 
   const columnGroups = useMemo(() => {
     const groups: Array<
@@ -114,8 +118,7 @@ export const DatabaseMasonry: React.FC<DatabaseMasonryProps> = ({
   }, [items, columns]);
 
   useIsomorphicLayoutEffect(() => {
-    if (hasAnimatedRef.current || !containerRef.current || items.length === 0) return;
-    hasAnimatedRef.current = true;
+    if (!containerRef.current || items.length === 0) return;
 
     const itemElements = Array.from(
       containerRef.current.querySelectorAll<HTMLElement>('.masonry-item')
@@ -161,8 +164,8 @@ export const DatabaseMasonry: React.FC<DatabaseMasonryProps> = ({
           filter: blurToFocus ? 'blur(0px)' : 'none',
           duration,
           ease,
-          stagger: (index) => Math.min(index * stagger, 0.35),
-          clearProps: 'transform,filter',
+          stagger: (index) => Math.min(index * stagger, 0.28),
+          clearProps: 'transform,opacity,filter',
           overwrite: 'auto',
         }
       );
@@ -171,7 +174,7 @@ export const DatabaseMasonry: React.FC<DatabaseMasonryProps> = ({
     return () => {
       ctx.revert();
     };
-  }, [items.length, duration, ease, stagger, animateFrom, blurToFocus, columns]);
+  }, [itemsSignature, duration, ease, stagger, animateFrom, blurToFocus, columns]);
 
   return (
     <div
