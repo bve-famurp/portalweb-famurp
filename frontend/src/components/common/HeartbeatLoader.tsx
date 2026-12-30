@@ -7,6 +7,7 @@ interface Point {
 
 export interface HeartbeatLoaderProps {
   size?: 'sm' | 'md';
+  tone?: 'light' | 'dark';
   label?: string;
   showLabel?: boolean;
   className?: string;
@@ -15,7 +16,7 @@ export interface HeartbeatLoaderProps {
 const V_WIDTH = 56;
 const V_HEIGHT = 56;
 const MID_Y = 28;
-const SWEEP_DURATION_MS = 1450;
+const SWEEP_DURATION_MS = 400;
 const ERASE_GAP = 10;
 
 const SQUARE_WAVE: readonly Point[] = [
@@ -78,6 +79,7 @@ const drawSegment = (
 
 export const HeartbeatLoader: React.FC<HeartbeatLoaderProps> = ({
   size = 'md',
+  tone = 'light',
   label = 'Cargando...',
   showLabel,
   className = '',
@@ -85,6 +87,7 @@ export const HeartbeatLoader: React.FC<HeartbeatLoaderProps> = ({
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const shouldShowLabel = showLabel ?? size === 'md';
   const isSmall = size === 'sm';
+  const isDark = tone === 'dark';
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -100,8 +103,12 @@ export const HeartbeatLoader: React.FC<HeartbeatLoaderProps> = ({
       return;
     }
 
-    const lineWidth = isSmall ? 3.2 : 2.3;
-    const headRadius = isSmall ? 2.8 : 2.4;
+    const lineWidth = isSmall ? 3.2 : 2.5;
+    const headRadius = isSmall ? 2.8 : 2.5;
+    const railColor = isDark ? 'rgba(0, 135, 68, 0.3)' : 'rgba(0, 135, 68, 0.18)';
+    const oldColor = isDark ? 'rgba(140, 249, 169, 0.3)' : 'rgba(0, 135, 68, 0.25)';
+    const activeColor = isDark ? '#8CF9A9' : '#008744';
+    const headColor = isDark ? '#FFFFFF' : '#00A859';
 
     const syncSize = () => {
       const dpr = typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1;
@@ -123,7 +130,7 @@ export const HeartbeatLoader: React.FC<HeartbeatLoaderProps> = ({
       syncSize();
       ctx.setTransform(canvas.width / V_WIDTH, 0, 0, canvas.height / V_HEIGHT, 0, 0);
       ctx.clearRect(0, 0, V_WIDTH, V_HEIGHT);
-      drawSegment(ctx, SQUARE_WAVE, 0, V_WIDTH, '#8CF9A9', lineWidth, false);
+      drawSegment(ctx, SQUARE_WAVE, 0, V_WIDTH, activeColor, lineWidth, false);
       return;
     }
 
@@ -142,7 +149,7 @@ export const HeartbeatLoader: React.FC<HeartbeatLoaderProps> = ({
       ctx.clearRect(0, 0, V_WIDTH, V_HEIGHT);
 
       ctx.save();
-      ctx.strokeStyle = 'rgba(0, 135, 68, 0.25)';
+      ctx.strokeStyle = railColor;
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(0, MID_Y);
@@ -153,17 +160,17 @@ export const HeartbeatLoader: React.FC<HeartbeatLoaderProps> = ({
       if (pass > 0) {
         const oldFromX = Math.min(V_WIDTH, currentX + ERASE_GAP);
         if (oldFromX < V_WIDTH) {
-          drawSegment(ctx, SQUARE_WAVE, oldFromX, V_WIDTH, 'rgba(140, 249, 169, 0.32)', lineWidth, false);
+          drawSegment(ctx, SQUARE_WAVE, oldFromX, V_WIDTH, oldColor, lineWidth, false);
         }
       }
 
-      drawSegment(ctx, SQUARE_WAVE, 0, currentX, '#8CF9A9', lineWidth, true);
+      drawSegment(ctx, SQUARE_WAVE, 0, currentX, activeColor, lineWidth, isDark);
 
       const activeY = getYAtX(SQUARE_WAVE, currentX);
       ctx.save();
       ctx.beginPath();
       ctx.arc(currentX, activeY, headRadius, 0, Math.PI * 2);
-      ctx.fillStyle = '#FFFFFF';
+      ctx.fillStyle = headColor;
       ctx.fill();
       ctx.restore();
 
@@ -175,24 +182,28 @@ export const HeartbeatLoader: React.FC<HeartbeatLoaderProps> = ({
     return () => {
       window.cancelAnimationFrame(animationFrameId);
     };
-  }, [isSmall]);
+  }, [isSmall, isDark]);
 
   return (
     <div
       role="status"
       aria-live="polite"
       aria-label={label}
-      className={`inline-flex flex-col items-center justify-center gap-2.5 ${className}`}
+      className={`inline-flex flex-col items-center justify-center gap-2 ${className}`}
     >
       <div
         className={`${
-          isSmall ? 'w-5 h-5 rounded p-[1px]' : 'w-11 h-11 rounded-lg p-0.5'
-        } bg-[#0F172A] overflow-hidden select-none relative shrink-0`}
+          isSmall ? 'w-5 h-5' : 'w-11 h-11'
+        } overflow-hidden select-none relative shrink-0`}
       >
         <canvas ref={canvasRef} className="w-full h-full block" />
       </div>
       {shouldShowLabel && (
-        <span className="font-sans text-xs font-semibold text-[#0F172A]/65">
+        <span
+          className={`font-sans text-xs font-semibold ${
+            isDark ? 'text-white/75' : 'text-[#0F172A]/65'
+          }`}
+        >
           {label}
         </span>
       )}

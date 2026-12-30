@@ -146,7 +146,7 @@ export const BentoHexCard: React.FC<BentoHexCardProps> = ({
             <div className="absolute inset-0 flex flex-col items-center justify-center p-1.5 text-center select-none pointer-events-none">
               {isLoading || !slot.resource ? (
                 <div className="flex flex-col items-center justify-center gap-1">
-                  <HeartbeatLoader size="sm" showLabel={false} />
+                  <HeartbeatLoader size="sm" tone="dark" showLabel={false} />
                   <span className="text-[#8cf9a9] font-bold text-[7px] tracking-wider uppercase">
                     Cargando...
                   </span>
