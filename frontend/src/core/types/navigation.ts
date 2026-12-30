@@ -1,1 +1,1 @@
-export type AppView = 'home' | 'directory' | 'conferences' | 'faq' | '404';
+export type AppView = 'home' | 'directory' | 'cycle-resources' | 'conferences' | 'faq' | '404';

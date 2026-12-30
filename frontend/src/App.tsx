@@ -10,6 +10,9 @@ export type { AppView };
 const DirectoryPage = lazy(() =>
   import('./pages/DirectoryPage').then((m) => ({ default: m.DirectoryPage }))
 );
+const CycleResourcesPage = lazy(() =>
+  import('./pages/CycleResourcesPage').then((m) => ({ default: m.CycleResourcesPage }))
+);
 const ConferencesPage = lazy(() =>
   import('./pages/ConferencesPage').then((m) => ({ default: m.ConferencesPage }))
 );
@@ -29,6 +32,9 @@ const parseHashRoute = (): { view: AppView; query: string } => {
   const params = new URLSearchParams(rawQuery || window.location.search || '');
   const query = params.get('q') || '';
 
+  if (pathname.startsWith('/recursos-ciclo') || hash.startsWith('#recursos-ciclo')) {
+    return { view: 'cycle-resources', query: '' };
+  }
   if (pathname.startsWith('/conferencias') || hash.startsWith('#conferencias')) {
     return { view: 'conferences', query: '' };
   }
@@ -100,6 +106,8 @@ export const App: React.FC = () => {
       const trimmed = query?.trim() || '';
       setDirectorySearchQuery(trimmed);
       targetHash = trimmed ? `#directorio?q=${encodeURIComponent(trimmed)}` : '#directorio';
+    } else if (view === 'cycle-resources') {
+      targetHash = '#recursos-ciclo';
     } else if (view === 'conferences') {
       const q = query ? (query.startsWith('?') ? query : `?${query}`) : '';
       targetHash = `#conferencias${q}`;
@@ -130,6 +138,7 @@ export const App: React.FC = () => {
           }
         >
           {currentView === 'directory' && <DirectoryPage initialSearchQuery={directorySearchQuery} />}
+          {currentView === 'cycle-resources' && <CycleResourcesPage />}
           {currentView === 'conferences' && <ConferencesPage />}
           {currentView === 'faq' && <FaqPage />}
           {currentView === '404' && <NotFoundPage onNavigate={navigateTo} />}
