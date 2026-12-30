@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
-import { BookOpen, RefreshCw } from 'lucide-react';
+import { BookOpen, RefreshCw, RotateCcw } from 'lucide-react';
 import {
   MedicalDatabase,
   basesDeDatosPort,
@@ -93,6 +93,12 @@ export const DirectoryPage: React.FC<DirectoryPageProps> = ({ initialSearchQuery
     setSelectedCursoIds([]);
     setSearchQuery('');
   }, []);
+
+  const hasActiveFilters =
+    licenseFilter !== 'all' ||
+    hasMobileAppFilter ||
+    selectedCursoIds.length > 0 ||
+    searchQuery.trim() !== '';
 
   const filteredDbs = useMemo(() => {
     const q = normalizeText(searchQuery);
@@ -213,7 +219,7 @@ export const DirectoryPage: React.FC<DirectoryPageProps> = ({ initialSearchQuery
               )}
 
               {!isLoading && filteredDbs.length === 0 && (
-                <div className="py-16 text-center text-slate-500 bg-white rounded-lg border border-slate-200 shadow-sm">
+                <div className="py-16 px-6 text-center text-slate-500 bg-white rounded-lg border border-slate-200 shadow-sm">
                   <BookOpen className="w-10 h-10 text-slate-400 mx-auto mb-3" />
                   <p className="text-base font-bold text-slate-800">No se encontraron recursos</p>
                   <p className="text-xs text-slate-500 mt-1">
@@ -221,6 +227,16 @@ export const DirectoryPage: React.FC<DirectoryPageProps> = ({ initialSearchQuery
                       ? 'Prueba con otra palabra clave o limpia los filtros aplicados.'
                       : 'No se pudo establecer conexión con el catálogo de bases de datos médicas.'}
                   </p>
+                  {isLiveConnected && hasActiveFilters && (
+                    <button
+                      type="button"
+                      onClick={handleResetFilters}
+                      className="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#00A859] hover:bg-[#008744] text-white border-2 border-[#0F172A] tactile-btn-green font-sans text-xs font-bold cursor-pointer"
+                    >
+                      <RotateCcw className="w-3.5 h-3.5" />
+                      <span>Limpiar filtros</span>
+                    </button>
+                  )}
                 </div>
               )}
             </div>

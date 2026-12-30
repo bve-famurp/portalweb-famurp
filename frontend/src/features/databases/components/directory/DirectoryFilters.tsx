@@ -10,7 +10,7 @@ interface FilterCheckboxProps {
 }
 
 const FilterCheckbox: React.FC<FilterCheckboxProps> = ({ checked, onChange, label }) => (
-  <label className="flex items-start gap-2.5 cursor-pointer text-xs text-slate-700 hover:text-[#008744] transition-colors group/chk select-none">
+  <label className="relative flex items-start gap-2.5 cursor-pointer text-xs text-slate-700 hover:text-[#008744] transition-colors group/chk select-none">
     <input
       type="checkbox"
       checked={checked}
@@ -263,7 +263,7 @@ export const DirectoryFilters: React.FC<DirectoryFiltersProps> = ({
                 ) : cursos.length === 0 ? (
                   <p className="text-xs text-slate-400 py-2">No hay asignaturas disponibles.</p>
                 ) : (
-                  <div className="max-h-[360px] overflow-y-auto px-1 py-1 pr-2 flex flex-col gap-2.5">
+                  <div className="relative max-h-[360px] overflow-y-auto px-1 py-1 pr-2 flex flex-col gap-2.5">
                     {cursos.map((curso) => (
                       <FilterCheckbox
                         key={curso.idCurso}
