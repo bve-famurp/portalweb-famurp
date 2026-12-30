@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useRef } from 'react';
 import {
   FAQ_CATEGORIES,
   FAQ_ITEMS,
@@ -7,6 +7,7 @@ import {
   FaqRulesAside,
   type FaqCategoryId,
 } from '../features/faq';
+import { useGsapEntrance } from '../utils/useGsapEntrance';
 
 export const FaqPage: React.FC = () => {
   const [currentCategory, setCurrentCategory] = useState<FaqCategoryId>('all');
@@ -50,8 +51,18 @@ export const FaqPage: React.FC = () => {
     }
   };
 
+  const faqListRef = useRef<HTMLDivElement>(null);
+
+  useGsapEntrance(faqListRef, '.faq-list-item', [currentCategory], {
+    x: -70,
+    blur: 6,
+    duration: 0.75,
+    stagger: (index) => Math.min(index * 0.08, 0.4),
+    clearProps: 'transform,opacity,filter',
+  });
+
   return (
-    <main className="max-w-[1280px] w-full mx-auto px-6 sm:px-8 pt-8 pb-16 flex flex-col flex-1">
+    <main className="max-w-[1280px] w-full mx-auto px-6 sm:px-8 pt-8 pb-16 flex flex-col flex-1 overflow-x-hidden">
       <div className="mb-6">
         <h1 className="text-3xl sm:text-4xl lg:text-5xl font-lora font-bold text-[#0F172A] tracking-tight">
           Preguntas <span className="italic font-bold text-[#008744]">Frecuentes</span>
@@ -80,14 +91,15 @@ export const FaqPage: React.FC = () => {
             </button>
           </div>
 
-          <div className="divide-y divide-slate-200 border-b border-slate-200">
+          <div ref={faqListRef} className="divide-y divide-slate-200 border-b border-slate-200">
             {filteredItems.map((item) => (
-              <FaqAccordionItem
-                key={item.id}
-                item={item}
-                isOpen={openIds.includes(item.id)}
-                onToggle={() => handleToggle(item.id)}
-              />
+              <div key={item.id} className="faq-list-item">
+                <FaqAccordionItem
+                  item={item}
+                  isOpen={openIds.includes(item.id)}
+                  onToggle={() => handleToggle(item.id)}
+                />
+              </div>
             ))}
           </div>
         </section>
