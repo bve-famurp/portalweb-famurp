@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useRef } from 'react';
 import { BookOpen, ExternalLink, Info, Newspaper } from 'lucide-react';
 import type {
   AsignaturaRecursos,
@@ -6,6 +6,7 @@ import type {
   LibroRecurso,
 } from '../types/cycleResources.types';
 import { BookResourceCard } from './BookResourceCard';
+import { useGsapEntrance } from '../../../utils/useGsapEntrance';
 
 export type ResourceFilterTab = 'todos' | 'libros' | 'revistas' | 'electronico';
 
@@ -96,6 +97,17 @@ export const SubjectResourcesDetail: React.FC<SubjectResourcesDetailProps> = ({
   ];
 
   const isEmptySelection = !showJournals && filteredBooks.length === 0;
+  const contentRef = useRef<HTMLDivElement>(null);
+  const entranceKey = `${asignatura.id}-${activeTab}`;
+
+  useGsapEntrance(contentRef, '.cycle-resource-item', [entranceKey], {
+    y: 14,
+    duration: 0.4,
+    ease: 'power2.out',
+    stagger: (index) => Math.min(index * 0.025, 0.26),
+    clearProps: 'transform,opacity',
+    skip: isEmptySelection,
+  });
 
   return (
     <div>
@@ -186,7 +198,7 @@ export const SubjectResourcesDetail: React.FC<SubjectResourcesDetailProps> = ({
           </button>
         </div>
       ) : (
-        <>
+        <div ref={contentRef}>
           {showJournals && (
             <section className="mb-7" aria-labelledby="heading-revistas-cientificas">
               <div className="flex items-center justify-between mb-3">
@@ -203,27 +215,37 @@ export const SubjectResourcesDetail: React.FC<SubjectResourcesDetailProps> = ({
                 </span>
               </div>
 
-              <div className="border-2 border-[#0F172A] rounded-xl bg-white divide-y divide-[#0F172A]/15 overflow-hidden shadow-[3px_3px_0px_#0F172A]">
+              <div className="rounded-xl bg-white border border-[#0F172A]/15 p-2 shadow-sm divide-y divide-[#0F172A]/10">
                 {asignatura.revistas.map((revista) => (
                   <a
                     key={revista.id}
                     href={revista.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-center justify-between gap-4 px-5 py-3.5 hover:bg-[#008744]/5 transition-colors"
+                    title={`Abrir ${revista.titulo}`}
+                    aria-label={`Abrir ${revista.titulo}`}
+                    className="cycle-resource-item group py-3.5 px-3.5 rounded-lg hover:bg-[#008744] text-[#0F172A] hover:text-white transition-all duration-200 flex items-center justify-between gap-4 cursor-pointer"
                   >
-                    <div className="min-w-0">
-                      <p className="font-sans text-sm sm:text-[15px] font-semibold text-[#0F172A] group-hover:text-[#008744] transition-colors truncate">
-                        {revista.titulo}
-                      </p>
-                      <p className="font-sans text-xs text-[#0F172A]/55 mt-0.5 truncate">
-                        {getHostname(revista.url)}
-                      </p>
+                    <div className="flex items-center gap-3.5 min-w-0">
+                      <div className="w-10 h-10 rounded-lg bg-[#008744]/10 text-[#008744] group-hover:bg-white group-hover:text-[#008744] flex items-center justify-center shrink-0 transition-colors">
+                        <Newspaper className="w-5 h-5" />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="font-display text-sm sm:text-[15px] font-bold text-[#0F172A] group-hover:text-white transition-colors truncate">
+                          {revista.titulo}
+                        </p>
+                        <p className="font-sans text-xs text-[#0F172A]/60 group-hover:text-white/80 transition-colors mt-0.5 truncate">
+                          {getHostname(revista.url)}
+                        </p>
+                      </div>
                     </div>
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#0F172A]/25 bg-white group-hover:border-[#008744] group-hover:text-[#008744] font-sans text-xs font-bold text-[#0F172A] shrink-0 transition-colors">
-                      <span className="hidden sm:inline">Abrir revista</span>
-                      <ExternalLink className="w-3.5 h-3.5" />
-                    </span>
+
+                    <div
+                      className="w-10 h-10 rounded-full border border-[#0F172A]/15 group-hover:border-white group-hover:bg-white text-[#0F172A] group-hover:text-[#008744] flex items-center justify-center transition-all shrink-0 group-hover:translate-x-1"
+                      aria-hidden="true"
+                    >
+                      <ExternalLink className="w-4 h-4" strokeWidth={2.3} />
+                    </div>
                   </a>
                 ))}
               </div>
@@ -261,13 +283,14 @@ export const SubjectResourcesDetail: React.FC<SubjectResourcesDetailProps> = ({
                       </div>
                       <div className="space-y-3.5">
                         {group.libros.map((libro, idx) => (
-                          <BookResourceCard
-                            key={libro.id}
-                            libro={libro}
-                            index={idx}
-                            isSignaturaCopied={copiedBookId === libro.id}
-                            onCopySignatura={onCopySignatura}
-                          />
+                          <div key={libro.id} className="cycle-resource-item">
+                            <BookResourceCard
+                              libro={libro}
+                              index={idx}
+                              isSignaturaCopied={copiedBookId === libro.id}
+                              onCopySignatura={onCopySignatura}
+                            />
+                          </div>
                         ))}
                       </div>
                     </div>
@@ -276,19 +299,20 @@ export const SubjectResourcesDetail: React.FC<SubjectResourcesDetailProps> = ({
               ) : (
                 <div className="space-y-3.5">
                   {filteredBooks.map((libro, idx) => (
-                    <BookResourceCard
-                      key={libro.id}
-                      libro={libro}
-                      index={idx}
-                      isSignaturaCopied={copiedBookId === libro.id}
-                      onCopySignatura={onCopySignatura}
-                    />
+                    <div key={libro.id} className="cycle-resource-item">
+                      <BookResourceCard
+                        libro={libro}
+                        index={idx}
+                        isSignaturaCopied={copiedBookId === libro.id}
+                        onCopySignatura={onCopySignatura}
+                      />
+                    </div>
                   ))}
                 </div>
               )}
             </section>
           )}
-        </>
+        </div>
       )}
     </div>
   );

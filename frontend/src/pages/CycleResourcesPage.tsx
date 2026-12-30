@@ -101,6 +101,12 @@ export const CycleResourcesPage: React.FC = () => {
     }
   };
 
+  const scrollToTopIfScrolled = () => {
+    if (typeof window !== 'undefined' && typeof window.scrollTo === 'function' && window.scrollY > 80) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
   const handleSelectSubject = (cicloId: string, asignaturaId: string) => {
     setSelectedCycleId(cicloId);
     setSelectedSubjectId(asignaturaId);
@@ -111,6 +117,12 @@ export const CycleResourcesPage: React.FC = () => {
     });
     setActiveTab('todos');
     setMobileSidebarOpen(false);
+    scrollToTopIfScrolled();
+  };
+
+  const handleTabChange = (tab: ResourceFilterTab) => {
+    setActiveTab(tab);
+    scrollToTopIfScrolled();
   };
 
   const handleCopySignatura = (libroId: string, signatura: string) => {
@@ -164,7 +176,7 @@ export const CycleResourcesPage: React.FC = () => {
     <main className="max-w-[1280px] w-full mx-auto px-6 sm:px-8 pt-6 sm:pt-8 pb-20">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <aside
-          className="lg:col-span-4 lg:sticky lg:top-24"
+          className="lg:col-span-4"
           aria-label="Navegación de ciclos y asignaturas"
         >
           <div className="lg:hidden mb-3">
@@ -223,7 +235,7 @@ export const CycleResourcesPage: React.FC = () => {
             asignatura={selectedPair.asignatura}
             activeTab={activeTab}
             copiedBookId={copiedBookId}
-            onTabChange={setActiveTab}
+            onTabChange={handleTabChange}
             onCopySignatura={handleCopySignatura}
           />
         </section>
