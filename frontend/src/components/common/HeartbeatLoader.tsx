@@ -90,7 +90,15 @@ export const HeartbeatLoader: React.FC<HeartbeatLoaderProps> = ({
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
-    if (!ctx) return;
+    if (
+      !ctx ||
+      typeof ctx.setTransform !== 'function' ||
+      typeof ctx.save !== 'function' ||
+      typeof ctx.stroke !== 'function' ||
+      typeof ctx.arc !== 'function'
+    ) {
+      return;
+    }
 
     const lineWidth = isSmall ? 3.2 : 2.3;
     const headRadius = isSmall ? 2.8 : 2.4;

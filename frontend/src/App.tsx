@@ -2,6 +2,7 @@ import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { ChevronUp } from 'lucide-react';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
+import { HeartbeatLoader } from './components/common/HeartbeatLoader';
 import { HomePage } from './pages/HomePage';
 
 import type { AppView } from './core/types/navigation';
@@ -133,7 +134,7 @@ export const App: React.FC = () => {
         <Suspense
           fallback={
             <div className="min-h-[60vh] flex items-center justify-center">
-              <div className="w-8 h-8 rounded-full border-2 border-[#008744] border-t-transparent animate-spin" />
+              <HeartbeatLoader label="Cargando contenido..." />
             </div>
           }
         >

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
-import { CalendarDays, Loader2, Clock, History } from 'lucide-react';
+import { CalendarDays, Clock, History } from 'lucide-react';
 import {
   conferenciasPort,
   ConferenceSummary,
@@ -9,6 +9,7 @@ import {
   getAcademicYearStartDate,
 } from '../features/conferences';
 import { Pagination } from '../components/common/Pagination';
+import { HeartbeatLoader } from '../components/common/HeartbeatLoader';
 import { useGsapEntrance } from '../utils/useGsapEntrance';
 
 export const ConferencesPage: React.FC = () => {
@@ -127,9 +128,8 @@ export const ConferencesPage: React.FC = () => {
             </div>
 
             {isLoading ? (
-              <div className="bg-white rounded-lg shadow-sm p-12 flex flex-col items-center justify-center gap-3">
-                <Loader2 className="w-8 h-8 text-[#008744] animate-spin" />
-                <p className="text-xs font-bold text-slate-600">Cargando actividades del mes...</p>
+              <div className="bg-white rounded-lg shadow-sm p-12 flex flex-col items-center justify-center">
+                <HeartbeatLoader label="Cargando contenido..." />
               </div>
             ) : conferences.length === 0 ? (
               <div className="bg-white p-10 text-center">

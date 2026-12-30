@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ChevronDown, Loader2 } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
+import { HeartbeatLoader } from '../components/common/HeartbeatLoader';
 import {
   recursosPorCicloPort,
   computeCicloResumen,
@@ -150,11 +151,8 @@ export const CycleResourcesPage: React.FC = () => {
   if (isLoading) {
     return (
       <main className="max-w-[1280px] w-full mx-auto px-6 sm:px-8 pt-10 pb-20">
-        <div className="bg-white rounded-xl p-12 flex flex-col items-center justify-center gap-3">
-          <Loader2 className="w-8 h-8 text-[#008744] animate-spin" />
-          <p className="font-sans text-xs font-bold text-[#0F172A]/70">
-            Cargando recursos por ciclo...
-          </p>
+        <div className="bg-white rounded-xl p-12 flex flex-col items-center justify-center">
+          <HeartbeatLoader label="Cargando contenido..." />
         </div>
       </main>
     );

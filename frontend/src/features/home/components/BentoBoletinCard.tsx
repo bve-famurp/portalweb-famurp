@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, ArrowUpRight, ExternalLink, X } from 'lucide
 import { BoletinSlideDto, FormatoSlide } from '../types/boletinSlide.types';
 import { boletinPort } from '../adapters';
 import { sanitizeExternalUrl } from '../../../utils/textUtils';
+import { HeartbeatLoader } from '../../../components/common/HeartbeatLoader';
 
 interface BentoBoletinCardProps {
   className?: string;
@@ -82,7 +83,7 @@ export const BentoBoletinCard: React.FC<BentoBoletinCardProps> = ({
       <div
         className={`col-span-1 md:col-span-1 md:row-span-2 lg:col-span-2 lg:row-span-2 lg:col-start-5 lg:row-start-1 rounded-lg border border-slate-200 overflow-hidden shadow-xs relative min-h-[460px] lg:min-h-[500px] flex items-center justify-center bg-[#FFFFFF] ${className}`}
       >
-        <div className="w-8 h-8 rounded-full border-2 border-[#008744] border-t-transparent animate-spin" />
+        <HeartbeatLoader label="Cargando..." />
       </div>
     );
   }

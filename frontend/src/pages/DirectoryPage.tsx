@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
-import { BookOpen, RefreshCw, RotateCcw } from 'lucide-react';
+import { BookOpen, RotateCcw } from 'lucide-react';
+import { HeartbeatLoader } from '../components/common/HeartbeatLoader';
 import {
   MedicalDatabase,
   basesDeDatosPort,
@@ -210,7 +211,7 @@ export const DirectoryPage: React.FC<DirectoryPageProps> = ({ initialSearchQuery
                   {isLoading ? (
                     <>
                       <span>Cargando...</span>
-                      <RefreshCw className="w-4 h-4 animate-spin text-[#008744]" />
+                      <HeartbeatLoader size="sm" showLabel={false} />
                     </>
                   ) : (
                     `Mostrando recursos (${filteredDbs.length})`

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import type { HomeMatrixResource } from '../types/homeExternal.types';
+import { HeartbeatLoader } from '../../../components/common/HeartbeatLoader';
 
 export interface HexSlotData {
   id: number;
@@ -145,7 +146,7 @@ export const BentoHexCard: React.FC<BentoHexCardProps> = ({
             <div className="absolute inset-0 flex flex-col items-center justify-center p-1.5 text-center select-none pointer-events-none">
               {isLoading || !slot.resource ? (
                 <div className="flex flex-col items-center justify-center gap-1">
-                  <div className="w-3.5 h-3.5 rounded-full border-2 border-[#008744]/30 border-t-[#8cf9a9] animate-spin" />
+                  <HeartbeatLoader size="sm" showLabel={false} />
                   <span className="text-[#8cf9a9] font-bold text-[7px] tracking-wider uppercase">
                     Cargando...
                   </span>

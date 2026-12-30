@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { ChevronDown, Layers, Smartphone, BookOpen, RefreshCw, RotateCcw, Check } from 'lucide-react';
+import { ChevronDown, Layers, Smartphone, BookOpen, RotateCcw, Check } from 'lucide-react';
+import { HeartbeatLoader } from '../../../../components/common/HeartbeatLoader';
 import { cursosPort } from '../../adapters';
 import { CourseApiDto } from '../../types/resourceApiTypes';
 
@@ -257,8 +258,8 @@ export const DirectoryFilters: React.FC<DirectoryFiltersProps> = ({
               <div className="mt-2.5">
                 {isLoadingCursos ? (
                   <div className="py-4 flex items-center justify-center gap-2 text-xs text-slate-500">
-                    <RefreshCw className="w-3.5 h-3.5 animate-spin text-[#008744]" />
-                    <span>Cargando asignaturas...</span>
+                    <HeartbeatLoader size="sm" showLabel={false} />
+                    <span>Cargando...</span>
                   </div>
                 ) : cursos.length === 0 ? (
                   <p className="text-xs text-slate-400 py-2">No hay asignaturas disponibles.</p>
