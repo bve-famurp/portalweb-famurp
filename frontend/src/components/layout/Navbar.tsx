@@ -82,6 +82,21 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate }) => {
               </button>
               <button
                 type="button"
+                onClick={() => onNavigate('cycle-resources')}
+                className={`font-sans text-sm font-semibold transition-colors duration-200 cursor-pointer ${
+                  currentView === 'cycle-resources'
+                    ? isNonHome
+                      ? 'text-[#8CF9A9] border-b-2 border-[#8CF9A9] pb-1'
+                      : 'text-[#008744] border-b-2 border-[#008744] pb-1'
+                    : isNonHome
+                      ? 'text-slate-300 hover:text-white'
+                      : 'text-slate-600 hover:text-[#008744]'
+                }`}
+              >
+                Recursos por Ciclo
+              </button>
+              <button
+                type="button"
                 onClick={() => onNavigate('conferences')}
                 className={`font-sans text-sm font-semibold transition-colors duration-200 cursor-pointer ${
                   currentView === 'conferences'
@@ -161,6 +176,15 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate }) => {
                 className="block w-full text-left py-2 font-sans text-base font-semibold text-slate-200 hover:text-[#8CF9A9] transition-colors cursor-pointer"
               >
                 Bases de Datos
+              </button>
+              <button
+                type="button"
+                onClick={() => { onNavigate('cycle-resources'); setMobileMenuOpen(false); }}
+                className={`block w-full text-left py-2 font-sans text-base font-semibold transition-colors cursor-pointer ${
+                  currentView === 'cycle-resources' ? 'text-[#8CF9A9]' : 'text-slate-200 hover:text-[#8CF9A9]'
+                }`}
+              >
+                Recursos por Ciclo
               </button>
               <button
                 type="button"
