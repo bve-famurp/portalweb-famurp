@@ -1,5 +1,5 @@
 import React from 'react';
-import { BookOpen, Check, Copy, ExternalLink } from 'lucide-react';
+import { BookOpen, Check, Copy, Globe } from 'lucide-react';
 import type { LibroRecurso } from '../types/cycleResources.types';
 
 interface BookResourceCardProps {
@@ -26,12 +26,12 @@ export const BookResourceCard: React.FC<BookResourceCardProps> = ({
         <div className="flex-1 min-w-0 text-left">
           <div className="flex flex-wrap items-center gap-2 mb-2">
             {hasElectronico && (
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#008744]/10 border border-transparent group-hover:border-[#008744]/30 text-[#008744] font-sans text-[11px] font-bold uppercase tracking-wider transition-colors">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#008744]/10 text-[#008744] font-sans text-[11px] font-bold uppercase tracking-wider">
                 Acceso Electrónico
               </span>
             )}
             {(hasBiblioteca || hasSignatura) && (
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-white border border-transparent group-hover:border-[#0F172A]/25 text-[#0F172A] font-sans text-[11px] font-bold uppercase tracking-wider transition-colors">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-white text-[#0F172A] font-sans text-[11px] font-bold uppercase tracking-wider">
                 Ejemplar Físico
               </span>
             )}
@@ -86,7 +86,7 @@ export const BookResourceCard: React.FC<BookResourceCardProps> = ({
                 aria-label="Abrir en electrónico"
                 className="tactile-btn-green inline-flex items-center justify-center w-10 h-10 rounded-lg bg-[#00A859] hover:bg-[#008744] text-white border-2 border-transparent group-hover:border-[#0F172A]"
               >
-                <ExternalLink className="w-4 h-4 shrink-0" />
+                <Globe className="w-4 h-4 shrink-0" />
               </a>
             )}
             {hasBiblioteca && libro.bibliotecaUrl && (
