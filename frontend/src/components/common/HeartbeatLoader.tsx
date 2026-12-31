@@ -121,13 +121,14 @@ export const HeartbeatLoader: React.FC<HeartbeatLoaderProps> = ({
       }
     };
 
+    syncSize();
+
     const prefersReducedMotion =
       typeof window !== 'undefined' &&
       typeof window.matchMedia === 'function' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (prefersReducedMotion) {
-      syncSize();
       ctx.setTransform(canvas.width / V_WIDTH, 0, 0, canvas.height / V_HEIGHT, 0, 0);
       ctx.clearRect(0, 0, V_WIDTH, V_HEIGHT);
       drawSegment(ctx, SQUARE_WAVE, 0, V_WIDTH, activeColor, lineWidth, false);
@@ -144,7 +145,6 @@ export const HeartbeatLoader: React.FC<HeartbeatLoaderProps> = ({
       const progress = totalCycles - pass;
       const currentX = progress * V_WIDTH;
 
-      syncSize();
       ctx.setTransform(canvas.width / V_WIDTH, 0, 0, canvas.height / V_HEIGHT, 0, 0);
       ctx.clearRect(0, 0, V_WIDTH, V_HEIGHT);
 

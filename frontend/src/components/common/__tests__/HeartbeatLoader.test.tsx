@@ -82,4 +82,35 @@ describe('HeartbeatLoader', () => {
     expect(status).toBeInTheDocument();
     expect(screen.queryByText('Cargando...')).not.toBeInTheDocument();
   });
+
+  it('measures canvas layout only once on mount and never calls getBoundingClientRect inside animation frames', () => {
+    const ctxMock = createMockContext();
+    HTMLCanvasElement.prototype.getContext = vi.fn().mockReturnValue(ctxMock);
+    const rectSpy = vi.spyOn(HTMLCanvasElement.prototype, 'getBoundingClientRect').mockReturnValue({
+      width: 44,
+      height: 44,
+      top: 0,
+      left: 0,
+      bottom: 44,
+      right: 44,
+      x: 0,
+      y: 0,
+      toJSON: () => ({}),
+    });
+
+    const callbacks: FrameRequestCallback[] = [];
+    vi.spyOn(window, 'requestAnimationFrame').mockImplementation((cb) => {
+      callbacks.push(cb);
+      return callbacks.length;
+    });
+    vi.spyOn(window, 'cancelAnimationFrame').mockImplementation(() => {});
+
+    render(<HeartbeatLoader />);
+
+    expect(rectSpy).toHaveBeenCalledTimes(1);
+    callbacks[0]?.(16);
+    callbacks[1]?.(32);
+    callbacks[2]?.(48);
+    expect(rectSpy).toHaveBeenCalledTimes(1);
+  });
 });

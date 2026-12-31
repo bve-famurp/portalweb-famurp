@@ -145,12 +145,14 @@ export const BentoHexCard: React.FC<BentoHexCardProps> = ({
           {!hasValidLogo && (
             <div className="absolute inset-0 flex flex-col items-center justify-center p-1.5 text-center select-none pointer-events-none">
               {isLoading || !slot.resource ? (
-                <div className="flex flex-col items-center justify-center gap-1">
-                  <HeartbeatLoader size="sm" tone="dark" showLabel={false} />
-                  <span className="text-[#8cf9a9] font-bold text-[7px] tracking-wider uppercase">
-                    Cargando...
-                  </span>
-                </div>
+                isFlipped ? (
+                  <div className="flex flex-col items-center justify-center gap-1">
+                    <HeartbeatLoader size="sm" tone="dark" showLabel={false} />
+                    <span className="text-[#8cf9a9] font-bold text-[7px] tracking-wider uppercase">
+                      Cargando...
+                    </span>
+                  </div>
+                ) : null
               ) : (
                 <div className="flex flex-col items-center justify-center px-1 max-w-[78px]">
                   {slot.resource.primaryCourse && (
