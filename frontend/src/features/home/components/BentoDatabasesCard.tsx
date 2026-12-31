@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect, useMemo } from 'react';
+import React, { useState, useRef, useEffect, useMemo, useCallback } from 'react';
 import { RotateCcw, Search, ArrowRight } from 'lucide-react';
 import type { AppView } from '../../../core/types/navigation';
 import type { HomeMatrixResource } from '../types/homeExternal.types';
@@ -38,9 +38,59 @@ export const BentoDatabasesCard: React.FC<BentoDatabasesCardProps> = ({
   const [isLoading, setIsLoading] = useState(true);
   const [flippedHexIds, setFlippedHexIds] = useState<Set<number>>(new Set());
   const [isAllFlipped, setIsAllFlipped] = useState(false);
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const flippedHexIdsRef = useRef<Set<number>>(new Set());
+  const isInViewportRef = useRef<boolean>(true);
+  const isPageVisibleRef = useRef<boolean>(
+    typeof document === 'undefined' ? true : !document.hidden
+  );
   const hexTimersRef = useRef<Map<number, ReturnType<typeof setTimeout>>>(new Map());
   const allFlipTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const lastTouchRef = useRef<number>(0);
+
+  useEffect(() => {
+    flippedHexIdsRef.current = flippedHexIds;
+  }, [flippedHexIds]);
+
+  useEffect(() => {
+    const timersMap = hexTimersRef.current;
+    return () => {
+      if (allFlipTimerRef.current) clearTimeout(allFlipTimerRef.current);
+      timersMap.forEach((timer) => clearTimeout(timer));
+      timersMap.clear();
+    };
+  }, []);
+
+  useEffect(() => {
+    const handleVisibilityChange = () => {
+      isPageVisibleRef.current = !document.hidden;
+    };
+
+    if (typeof document !== 'undefined') {
+      document.addEventListener('visibilitychange', handleVisibilityChange);
+    }
+
+    let observer: IntersectionObserver | null = null;
+    if (typeof IntersectionObserver !== 'undefined' && containerRef.current) {
+      observer = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[0];
+          if (entry) {
+            isInViewportRef.current = entry.isIntersecting;
+          }
+        },
+        { threshold: 0.05 }
+      );
+      observer.observe(containerRef.current);
+    }
+
+    return () => {
+      if (typeof document !== 'undefined') {
+        document.removeEventListener('visibilitychange', handleVisibilityChange);
+      }
+      observer?.disconnect();
+    };
+  }, []);
 
   useEffect(() => {
     let isMounted = true;
@@ -48,8 +98,7 @@ export const BentoDatabasesCard: React.FC<BentoDatabasesCardProps> = ({
     if (!loadMatrixResources) {
       setIsLoading(false);
       return () => {
-        if (allFlipTimerRef.current) clearTimeout(allFlipTimerRef.current);
-        hexTimersRef.current.forEach((timer) => clearTimeout(timer));
+        isMounted = false;
       };
     }
 
@@ -80,12 +129,14 @@ export const BentoDatabasesCard: React.FC<BentoDatabasesCardProps> = ({
 
     return () => {
       isMounted = false;
-      if (allFlipTimerRef.current) clearTimeout(allFlipTimerRef.current);
-      hexTimersRef.current.forEach((timer) => clearTimeout(timer));
     };
   }, [loadMatrixResources]);
 
-  const handleHexHover = (id: number) => {
+  const handleHexTouchStart = useCallback(() => {
+    lastTouchRef.current = Date.now();
+  }, []);
+
+  const handleHexHover = useCallback((id: number) => {
     if (Date.now() - lastTouchRef.current < 800) {
       return;
     }
@@ -114,9 +165,9 @@ export const BentoDatabasesCard: React.FC<BentoDatabasesCardProps> = ({
     }, 7000);
 
     hexTimersRef.current.set(id, timer);
-  };
+  }, []);
 
-  const handleHexClick = (id: number) => {
+  const handleHexClick = useCallback((id: number) => {
     const existingTimer = hexTimersRef.current.get(id);
     if (existingTimer) {
       clearTimeout(existingTimer);
@@ -132,7 +183,7 @@ export const BentoDatabasesCard: React.FC<BentoDatabasesCardProps> = ({
       }
       return next;
     });
-  };
+  }, []);
 
   const handleFlipAll = () => {
     if (allFlipTimerRef.current) {
@@ -191,41 +242,55 @@ export const BentoDatabasesCard: React.FC<BentoDatabasesCardProps> = ({
       { interval: 4400, unflipDelay: 3100, initialDelay: 1600 },
     ];
 
-    const timeouts: NodeJS.Timeout[] = [];
-    const intervals: NodeJS.Timeout[] = [];
+    const timeouts: ReturnType<typeof setTimeout>[] = [];
+    const intervals: ReturnType<typeof setInterval>[] = [];
 
     tracks.forEach((track) => {
       const startTrack = () => {
         const intervalId = setInterval(() => {
-          if (isAllFlipped || activeSlots.length === 0) return;
+          if (
+            isAllFlipped ||
+            activeSlots.length === 0 ||
+            !isInViewportRef.current ||
+            !isPageVisibleRef.current
+          ) {
+            return;
+          }
+
+          const availableSlots = activeSlots.filter(
+            (slot) => !flippedHexIdsRef.current.has(slot.id)
+          );
+          if (availableSlots.length === 0) return;
+
+          const randomSlot =
+            availableSlots[Math.floor(Math.random() * availableSlots.length)];
+          const targetId = randomSlot.id;
+
+          const optimisticNext = new Set(flippedHexIdsRef.current);
+          optimisticNext.add(targetId);
+          flippedHexIdsRef.current = optimisticNext;
 
           setFlippedHexIds((prev) => {
-            const availableSlots = activeSlots.filter((slot) => !prev.has(slot.id));
-            if (availableSlots.length === 0) return prev;
-
-            const randomSlot =
-              availableSlots[Math.floor(Math.random() * availableSlots.length)];
-            const targetId = randomSlot.id;
-
+            if (prev.has(targetId)) return prev;
             const next = new Set(prev);
             next.add(targetId);
-
-            const unflipTimer = setTimeout(() => {
-              setFlippedHexIds((curr) => {
-                if (!curr.has(targetId)) return curr;
-                const updated = new Set(curr);
-                updated.delete(targetId);
-                return updated;
-              });
-              hexTimersRef.current.delete(targetId);
-            }, track.unflipDelay);
-
-            const existing = hexTimersRef.current.get(targetId);
-            if (existing) clearTimeout(existing);
-            hexTimersRef.current.set(targetId, unflipTimer);
-
             return next;
           });
+
+          const existing = hexTimersRef.current.get(targetId);
+          if (existing) clearTimeout(existing);
+
+          const unflipTimer = setTimeout(() => {
+            setFlippedHexIds((curr) => {
+              if (!curr.has(targetId)) return curr;
+              const updated = new Set(curr);
+              updated.delete(targetId);
+              return updated;
+            });
+            hexTimersRef.current.delete(targetId);
+          }, track.unflipDelay);
+
+          hexTimersRef.current.set(targetId, unflipTimer);
         }, track.interval);
 
         intervals.push(intervalId);
@@ -252,6 +317,7 @@ export const BentoDatabasesCard: React.FC<BentoDatabasesCardProps> = ({
 
   return (
     <div
+      ref={containerRef}
       className={`col-span-1 md:col-span-2 lg:col-span-4 lg:row-span-2 lg:col-start-1 lg:row-start-1 rounded-lg border border-slate-200 bg-white p-5 sm:p-7 lg:p-8 flex flex-col justify-between relative min-h-[460px] lg:min-h-[500px] ${className}`}
     >
       <div className="w-full text-left space-y-3">
@@ -318,9 +384,7 @@ export const BentoDatabasesCard: React.FC<BentoDatabasesCardProps> = ({
               clipPath: 'polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%)',
             }}
             onClick={handleFlipAll}
-            onTouchStart={() => {
-              lastTouchRef.current = Date.now();
-            }}
+            onTouchStart={handleHexTouchStart}
             title="Girar todos los recursos"
             aria-label="Girar todos los recursos"
             role="button"
@@ -360,9 +424,7 @@ export const BentoDatabasesCard: React.FC<BentoDatabasesCardProps> = ({
               isAllFlipped={isAllFlipped}
               isLoading={isLoading}
               onClick={handleHexClick}
-              onTouchStart={() => {
-                lastTouchRef.current = Date.now();
-              }}
+              onTouchStart={handleHexTouchStart}
               onMouseEnter={handleHexHover}
             />
           ))}

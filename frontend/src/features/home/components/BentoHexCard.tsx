@@ -20,7 +20,7 @@ interface BentoHexCardProps {
   onMouseEnter: (id: number) => void;
 }
 
-export const BentoHexCard: React.FC<BentoHexCardProps> = ({
+export const BentoHexCard: React.FC<BentoHexCardProps> = React.memo(({
   slot,
   isFlipped,
   isAllFlipped,
@@ -171,4 +171,6 @@ export const BentoHexCard: React.FC<BentoHexCardProps> = ({
       </div>
     </div>
   );
-};
+});
+
+BentoHexCard.displayName = 'BentoHexCard';

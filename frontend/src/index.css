@@ -217,31 +217,11 @@ h1, h2, h3, h4, h5, h6 {
 .hero-reveal-title {
   animation: hero-text-reveal 750ms cubic-bezier(0.22, 1, 0.36, 1) both;
   animation-delay: 80ms;
-  will-change: transform, opacity, filter;
 }
 
 .hero-reveal-desc {
   animation: hero-text-reveal 750ms cubic-bezier(0.22, 1, 0.36, 1) both;
   animation-delay: 180ms;
-  will-change: transform, opacity, filter;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-slide-active,
-  .hero-slide-inactive {
-    animation: none;
-    transform: none;
-    transition: opacity 300ms ease;
-  }
-  .hero-reveal-title,
-  .hero-reveal-desc {
-    animation: none;
-    opacity: 1;
-    transform: none;
-    filter: none;
-    transition: opacity 300ms ease;
-    will-change: auto;
-  }
 }
 
 @keyframes floatGentle {
@@ -284,4 +264,35 @@ h1, h2, h3, h4, h5, h6 {
 
 .anim-slow {
   animation: floatSlow 12s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide-active,
+  .hero-slide-inactive {
+    animation: none;
+    transform: none;
+    transition: opacity 300ms ease;
+  }
+  .hero-reveal-title,
+  .hero-reveal-desc {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: opacity 300ms ease;
+  }
+  .animate-camera-pan-text,
+  .animate-shimmer-sweep,
+  .animate-shimmer-slide,
+  .animate-marquee-scroll,
+  .animate-marquee-slow,
+  .anim-gentle,
+  .anim-reverse,
+  .anim-slow {
+    animation: none;
+  }
+  .animate-camera-pan-text,
+  .animate-shimmer-sweep {
+    background-position: 0% center;
+  }
 }
