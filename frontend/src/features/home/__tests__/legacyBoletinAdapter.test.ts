@@ -53,10 +53,11 @@ describe('legacyBoletinAdapter', () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
+    boletinAdapter.clearCache();
     vi.mocked(getVpsApiBase).mockReturnValue('https://vps.example.test');
   });
 
-  it('fetches slides and resolves image URLs when VPS base URL is configured', async () => {
+  it('fetches slides without preflight-triggering headers and resolves image URLs', async () => {
     global.fetch = vi.fn().mockResolvedValue({
       ok: true,
       json: async () => mockSlides,
@@ -71,15 +72,24 @@ describe('legacyBoletinAdapter', () => {
     expect(slides[3].imagenUrl).toBe('https://vps.example.test/api/static/boletines/pic.webp');
     expect(slides[4].imagenUrl).toBe('');
     expect(global.fetch).toHaveBeenCalledTimes(1);
-    expect(global.fetch).toHaveBeenCalledWith(
-      'https://vps.example.test/api/boletinslides',
-      expect.objectContaining({
-        cache: 'no-store',
-        headers: {
-          'Cache-Control': 'no-cache, no-store, must-revalidate',
-        },
-      })
-    );
+
+    const [, fetchInit] = vi.mocked(global.fetch).mock.calls[0];
+    expect(fetchInit).toEqual({ cache: 'no-store' });
+    expect((fetchInit as RequestInit).headers).toBeUndefined();
+  });
+
+  it('reuses short-lived in-memory cache on consecutive calls without extra network fetches', async () => {
+    global.fetch = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => mockSlides,
+    });
+
+    const first = await boletinAdapter.getSlides();
+    first[0].titulo = 'MUTADO';
+    const second = await boletinAdapter.getSlides();
+
+    expect(global.fetch).toHaveBeenCalledTimes(1);
+    expect(second[0].titulo).toBe('Boletín Científico Mayo');
   });
 
   it('normalizes relative image paths cleanly when VPS base URL is empty', async () => {

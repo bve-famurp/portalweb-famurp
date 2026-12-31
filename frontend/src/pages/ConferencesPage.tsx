@@ -41,25 +41,62 @@ export const ConferencesPage: React.FC = () => {
     setPasadasPage(1);
   };
 
-  const loadConferencesForMonth = async (date: Date) => {
-    setIsLoading(true);
-    const year = date.getFullYear();
-    const month = date.getMonth();
-    const startOfMonth = new Date(Date.UTC(year, month, 1, 0, 0, 0, 0)).toISOString();
-    const endOfMonth = new Date(Date.UTC(year, month + 1, 0, 23, 59, 59, 999)).toISOString();
-
-    try {
-      const data = await conferenciasPort.getConferences(startOfMonth, endOfMonth);
-      setConferences(data || []);
-    } catch {
-      setConferences([]);
-    } finally {
-      setIsLoading(false);
-    }
-  };
+  const monthCacheRef = useRef<Map<string, { data: ConferenceSummary[]; expiresAt: number }>>(
+    new Map()
+  );
 
   useEffect(() => {
-    loadConferencesForMonth(viewDate);
+    const year = viewDate.getFullYear();
+    const month = viewDate.getMonth();
+    const cacheKey = `${year}-${month}`;
+    const cached = monthCacheRef.current.get(cacheKey);
+    const now = Date.now();
+
+    if (cached && now < cached.expiresAt) {
+      setConferences(cached.data);
+      setIsLoading(false);
+      return;
+    }
+
+    const controller = new AbortController();
+    let isActive = true;
+
+    const loadConferencesForMonth = async () => {
+      setIsLoading(true);
+      const startOfMonth = new Date(Date.UTC(year, month, 1, 0, 0, 0, 0)).toISOString();
+      const endOfMonth = new Date(Date.UTC(year, month + 1, 0, 23, 59, 59, 999)).toISOString();
+
+      try {
+        const data = await conferenciasPort.getConferences(
+          startOfMonth,
+          endOfMonth,
+          controller.signal
+        );
+        if (!isActive) return;
+        const normalized = data || [];
+        monthCacheRef.current.set(cacheKey, {
+          data: normalized,
+          expiresAt: Date.now() + 3 * 60 * 1000,
+        });
+        setConferences(normalized);
+      } catch (err) {
+        if (!isActive || (err instanceof DOMException && err.name === 'AbortError')) {
+          return;
+        }
+        setConferences([]);
+      } finally {
+        if (isActive) {
+          setIsLoading(false);
+        }
+      }
+    };
+
+    loadConferencesForMonth();
+
+    return () => {
+      isActive = false;
+      controller.abort();
+    };
   }, [viewDate]);
 
   const handleCopyShareLink = (conf: ConferenceSummary) => {

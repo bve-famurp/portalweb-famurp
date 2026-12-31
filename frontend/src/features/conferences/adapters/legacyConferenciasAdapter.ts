@@ -3,16 +3,18 @@ import { ConferenciasPort } from '../ports/conferencias.port';
 import { ConferenceSummary } from '../types';
 
 export class LegacyConferenciasAdapter implements ConferenciasPort {
-  async getConferences(desde?: string, hasta?: string): Promise<ConferenceSummary[]> {
+  async getConferences(
+    desde?: string,
+    hasta?: string,
+    signal?: AbortSignal
+  ): Promise<ConferenceSummary[]> {
     const params = new URLSearchParams();
     if (desde) params.append('desde', desde);
     if (hasta) params.append('hasta', hasta);
     const qs = params.toString() ? `?${params.toString()}` : '';
     const response = await fetch(`${getVpsApiBase()}/api/v1/Conferences${qs}`, {
       cache: 'no-store',
-      headers: {
-        'Cache-Control': 'no-cache, no-store, must-revalidate',
-      },
+      signal,
     });
     if (!response.ok) {
       throw new Error('Error al cargar la agenda de conferencias.');
@@ -20,12 +22,10 @@ export class LegacyConferenciasAdapter implements ConferenciasPort {
     return await response.json();
   }
 
-  async getConferenceById(id: number): Promise<ConferenceSummary> {
+  async getConferenceById(id: number, signal?: AbortSignal): Promise<ConferenceSummary> {
     const response = await fetch(`${getVpsApiBase()}/api/v1/Conferences/${id}`, {
       cache: 'no-store',
-      headers: {
-        'Cache-Control': 'no-cache, no-store, must-revalidate',
-      },
+      signal,
     });
     if (!response.ok) {
       throw new Error('Error al obtener los detalles de la conferencia.');

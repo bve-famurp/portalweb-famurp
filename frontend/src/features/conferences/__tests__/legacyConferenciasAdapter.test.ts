@@ -26,7 +26,7 @@ describe('legacyConferenciasAdapter', () => {
     vi.restoreAllMocks();
   });
 
-  it('fetches conferences without query params successfully', async () => {
+  it('fetches conferences without preflight-triggering headers and without query params', async () => {
     global.fetch = vi.fn().mockResolvedValue({
       ok: true,
       json: async () => mockConferences,
@@ -36,37 +36,33 @@ describe('legacyConferenciasAdapter', () => {
 
     expect(data).toEqual(mockConferences);
     expect(global.fetch).toHaveBeenCalledTimes(1);
-    expect(global.fetch).toHaveBeenCalledWith(
-      expect.stringContaining('/api/v1/Conferences'),
-      expect.objectContaining({
-        cache: 'no-store',
-        headers: {
-          'Cache-Control': 'no-cache, no-store, must-revalidate',
-        },
-      })
-    );
-    const calledUrl = vi.mocked(global.fetch).mock.calls[0][0];
+    const [calledUrl, fetchInit] = vi.mocked(global.fetch).mock.calls[0];
+    expect(calledUrl).toContain('/api/v1/Conferences');
     expect(calledUrl).not.toContain('?');
+    expect(fetchInit).toEqual({ cache: 'no-store', signal: undefined });
+    expect((fetchInit as RequestInit).headers).toBeUndefined();
   });
 
-  it('fetches conferences with desde and hasta query params', async () => {
+  it('fetches conferences with desde, hasta query params and forwards AbortSignal', async () => {
     global.fetch = vi.fn().mockResolvedValue({
       ok: true,
       json: async () => mockConferences,
     });
 
+    const controller = new AbortController();
     const desde = '2026-05-01T00:00:00Z';
     const hasta = '2026-05-31T23:59:59Z';
-    const data = await conferenciasAdapter.getConferences(desde, hasta);
+    const data = await conferenciasAdapter.getConferences(desde, hasta, controller.signal);
 
     expect(data).toEqual(mockConferences);
     expect(global.fetch).toHaveBeenCalledTimes(1);
-    const calledUrl = vi.mocked(global.fetch).mock.calls[0][0];
+    const [calledUrl, fetchInit] = vi.mocked(global.fetch).mock.calls[0];
     expect(calledUrl).toContain(`desde=${encodeURIComponent(desde)}`);
     expect(calledUrl).toContain(`hasta=${encodeURIComponent(hasta)}`);
+    expect((fetchInit as RequestInit).signal).toBe(controller.signal);
   });
 
-  it('fetches single conference by id successfully', async () => {
+  it('fetches single conference by id without preflight-triggering headers', async () => {
     global.fetch = vi.fn().mockResolvedValue({
       ok: true,
       json: async () => mockConference,
@@ -76,15 +72,9 @@ describe('legacyConferenciasAdapter', () => {
 
     expect(data).toEqual(mockConference);
     expect(global.fetch).toHaveBeenCalledTimes(1);
-    expect(global.fetch).toHaveBeenCalledWith(
-      expect.stringContaining('/api/v1/Conferences/1'),
-      expect.objectContaining({
-        cache: 'no-store',
-        headers: {
-          'Cache-Control': 'no-cache, no-store, must-revalidate',
-        },
-      })
-    );
+    const [calledUrl, fetchInit] = vi.mocked(global.fetch).mock.calls[0];
+    expect(calledUrl).toContain('/api/v1/Conferences/1');
+    expect((fetchInit as RequestInit).headers).toBeUndefined();
   });
 
   it('throws descriptive error when getConferences receives non-ok HTTP response', async () => {
