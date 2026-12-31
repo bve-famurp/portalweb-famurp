@@ -1,8 +1,7 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Clock, ArrowRight, CalendarDays } from 'lucide-react';
 import type { AppView } from '../../../core/types/navigation';
 import type { HomeActivityItem } from '../types/homeExternal.types';
-import { useGsapEntrance } from '../../../utils/useGsapEntrance';
 
 interface HomeUpcomingActivitiesProps {
   className?: string;
@@ -17,7 +16,6 @@ export const HomeUpcomingActivities: React.FC<HomeUpcomingActivitiesProps> = ({
 }) => {
   const [conferences, setConferences] = useState<HomeActivityItem[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-  const listRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let isMounted = true;
@@ -57,15 +55,6 @@ export const HomeUpcomingActivities: React.FC<HomeUpcomingActivitiesProps> = ({
   const handleConferenceClick = () => {
     onNavigate('conferences');
   };
-
-  const activitiesKey = displayedActivities.map((a) => a.idConferencia).join('|');
-
-  useGsapEntrance(listRef, '.upcoming-activity-item', [activitiesKey], {
-    x: 60,
-    blur: 6,
-    duration: 0.85,
-    stagger: 0.12,
-  });
 
   return (
     <div className={`bg-white rounded-lg border-2 border-slate-900 shadow-urp-brutal p-6 sm:p-7 flex flex-col justify-between ${className}`}>
@@ -113,7 +102,7 @@ export const HomeUpcomingActivities: React.FC<HomeUpcomingActivitiesProps> = ({
             </p>
           </div>
         ) : (
-          <div ref={listRef} className="space-y-4">
+          <div className="space-y-4">
             {displayedActivities.map((act, idx) => {
               const startDate = new Date(act.fechaHoraInicio);
               const endDate = new Date(act.fechaHoraFin);
@@ -124,7 +113,11 @@ export const HomeUpcomingActivities: React.FC<HomeUpcomingActivitiesProps> = ({
               const timeStr = `${startDate.toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit' })} - ${endDate.toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit' })}`;
 
               return (
-                <div key={act.idConferencia} className="upcoming-activity-item">
+                <div
+                  key={act.idConferencia}
+                  className="upcoming-activity-item"
+                  style={{ animationDelay: `${idx * 120}ms` }}
+                >
                   {idx > 0 && <div className="w-4/5 mx-auto border-t border-slate-200/60 mb-4"></div>}
                   <div
                     role="button"

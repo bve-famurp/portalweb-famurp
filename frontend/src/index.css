@@ -224,6 +224,23 @@ h1, h2, h3, h4, h5, h6 {
   animation-delay: 180ms;
 }
 
+@keyframes upcoming-activity-reveal {
+  0% {
+    opacity: 0;
+    transform: translateX(60px);
+    filter: blur(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+    filter: blur(0);
+  }
+}
+
+.upcoming-activity-item {
+  animation: upcoming-activity-reveal 850ms cubic-bezier(0.215, 0.61, 0.355, 1) both;
+}
+
 @keyframes floatGentle {
   0%, 100% {
     transform: translateY(0px) rotate(0deg);
@@ -274,7 +291,8 @@ h1, h2, h3, h4, h5, h6 {
     transition: opacity 300ms ease;
   }
   .hero-reveal-title,
-  .hero-reveal-desc {
+  .hero-reveal-desc,
+  .upcoming-activity-item {
     animation: none;
     opacity: 1;
     transform: none;

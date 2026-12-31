@@ -21,7 +21,7 @@ export const DirectoryPage: React.FC<DirectoryPageProps> = ({ initialSearchQuery
   const [isLoading, setIsLoading] = useState(true);
   const [isSkeletonExiting, setIsSkeletonExiting] = useState(false);
   const [showSkeleton, setShowSkeleton] = useState(true);
-  const skeletonTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const skeletonTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [isLiveConnected, setIsLiveConnected] = useState(false);
   const [searchQuery, setSearchQuery] = useState(initialSearchQuery);
   const [licenseFilter, setLicenseFilter] = useState<'all' | 'subscription' | 'open'>('all');
@@ -132,42 +132,51 @@ export const DirectoryPage: React.FC<DirectoryPageProps> = ({ initialSearchQuery
     selectedCursoIds.length > 0 ||
     searchQuery.trim() !== '';
 
+  const searchableDatabases = useMemo(
+    () =>
+      databases.map((db) => ({
+        db,
+        searchFields: [
+          normalizeText(db.title),
+          normalizeText(db.description),
+          normalizeText(db.accessType),
+          ...db.cursos.map((c) => normalizeText(c.nombreCurso)),
+          ...db.cursos.map((c) => (c.codigoCurso ? normalizeText(c.codigoCurso) : '')),
+        ].filter(Boolean),
+        cursoIds: new Set(db.cursos.map((c) => c.idCurso)),
+      })),
+    [databases]
+  );
+
   const filteredDbs = useMemo(() => {
     const q = normalizeText(searchQuery);
-    return databases.filter((db) => {
-      const matchesSearch =
-        !q ||
-        normalizeText(db.title).includes(q) ||
-        normalizeText(db.description).includes(q) ||
-        normalizeText(db.accessType).includes(q) ||
-        db.cursos.some(
-          (c) =>
-            normalizeText(c.nombreCurso).includes(q) ||
-            (c.codigoCurso && normalizeText(c.codigoCurso).includes(q))
-        );
+    return searchableDatabases
+      .filter(({ db, searchFields, cursoIds }) => {
+        const matchesSearch = !q || searchFields.some((field) => field.includes(q));
 
-      const matchesLicense =
-        licenseFilter === 'all' ||
-        (licenseFilter === 'subscription' && db.accessType === 'Suscripción URP') ||
-        (licenseFilter === 'open' && db.accessType !== 'Suscripción URP');
+        const matchesLicense =
+          licenseFilter === 'all' ||
+          (licenseFilter === 'subscription' && db.accessType === 'Suscripción URP') ||
+          (licenseFilter === 'open' && db.accessType !== 'Suscripción URP');
 
-      const matchesMobileApp =
-        !hasMobileAppFilter || db.hasMobileApp === true;
+        const matchesMobileApp =
+          !hasMobileAppFilter || db.hasMobileApp === true;
 
-      const matchesAsignaturas =
-        selectedCursoIds.length === 0 ||
-        db.cursos.some((c) => selectedCursoIds.includes(c.idCurso));
+        const matchesAsignaturas =
+          selectedCursoIds.length === 0 ||
+          selectedCursoIds.some((id) => cursoIds.has(id));
 
-      return matchesSearch && matchesLicense && matchesMobileApp && matchesAsignaturas;
-    });
-  }, [databases, searchQuery, licenseFilter, hasMobileAppFilter, selectedCursoIds]);
+        return matchesSearch && matchesLicense && matchesMobileApp && matchesAsignaturas;
+      })
+      .map(({ db }) => db);
+  }, [searchableDatabases, searchQuery, licenseFilter, hasMobileAppFilter, selectedCursoIds]);
 
   const renderCard = useCallback((db: MedicalDatabase) => (
     <DatabaseAccordionCard
       key={db.id}
       database={db}
       isExpanded={expandedDbIds.has(db.id)}
-      onToggle={() => toggleExpand(db.id)}
+      onToggle={toggleExpand}
     />
   ), [expandedDbIds, toggleExpand]);
 

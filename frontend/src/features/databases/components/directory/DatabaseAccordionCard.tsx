@@ -13,10 +13,10 @@ import { SmoothCollapse } from '../../../../components/common/SmoothCollapse';
 interface DatabaseAccordionCardProps {
   database: MedicalDatabase;
   isExpanded: boolean;
-  onToggle: () => void;
+  onToggle: (id: string) => void;
 }
 
-export const DatabaseAccordionCard: React.FC<DatabaseAccordionCardProps> = ({
+const DatabaseAccordionCardComponent: React.FC<DatabaseAccordionCardProps> = ({
   database,
   isExpanded,
   onToggle,
@@ -49,7 +49,7 @@ export const DatabaseAccordionCard: React.FC<DatabaseAccordionCardProps> = ({
       }`}
     >
       <div
-        onClick={onToggle}
+        onClick={() => onToggle(database.id)}
         className="p-4 sm:p-4.5 flex items-center justify-between cursor-pointer select-none group"
       >
         <div className="min-w-0 pr-3">
@@ -208,3 +208,6 @@ export const DatabaseAccordionCard: React.FC<DatabaseAccordionCardProps> = ({
     </div>
   );
 };
+
+export const DatabaseAccordionCard = React.memo(DatabaseAccordionCardComponent);
+DatabaseAccordionCard.displayName = 'DatabaseAccordionCard';
